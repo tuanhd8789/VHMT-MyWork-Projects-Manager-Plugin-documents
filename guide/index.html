@@ -3,33 +3,32 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hướng dẫn Tương tác HTML Động — vn.vhmt.devpm</title>
+  <title>Mô phỏng Giao diện &amp; Hướng dẫn Từng bước — Dự án PM (vn.vhmt.devpm)</title>
+  <link rel="stylesheet" href="../assets/theme.css">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
-  <header class="guide-topbar">
-    <div class="guide-brand">
-      <span class="dot">
-        <svg class="svg-ic" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><path d="M14 17h7M17.5 14v7"></path></svg>
-      </span>
-      <span>Hướng dẫn Tương tác · Quản lý dự án phần mềm (vn.vhmt.devpm)</span>
-    </div>
-    <div class="guide-controls">
-      <button id="autoPlayBtn" class="btn">Tự chạy</button>
-      <button id="themeToggle" class="btn btn-icon" title="Đổi Sáng/Tối" aria-label="Đổi giao diện">
-        <svg class="svg-ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
-      </button>
-      <a class="btn" href="../landing/index.html">Landing Page</a>
-      <a class="btn btn-pri" href="../index.html">Tài liệu</a>
-    </div>
-  </header>
+<body class="guide-body">
+  <div id="siteNav" data-root=".." data-page="guide"></div>
 
-  <div class="guide-layout">
+  <div class="guide-subbar">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+      <h1 style="margin:0;font-size:19px;">Mô phỏng Giao diện Thực tế (9 nhóm &times; 40 màn hình)</h1>
+      <div class="guide-mode-seg" role="tablist" aria-label="Chế độ mô phỏng">
+        <button class="guide-mode-btn active" data-mode="tour" type="button">Hướng dẫn từng bước</button>
+        <button class="guide-mode-btn" data-mode="explore" type="button">Tự khám phá 9 nhóm</button>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <button id="autoPlayBtn" class="btn btn-sm" type="button">Tự chạy</button>
+    </div>
+  </div>
+
+  <div id="guideLayout" class="guide-layout">
     <aside class="scenario-sidebar">
       <div class="axis-tabs">
-        <button class="axis-btn active" data-axis="method">Phương pháp</button>
-        <button class="axis-btn" data-axis="role">Vai trò</button>
-        <button class="axis-btn" data-axis="fast">Luồng nhanh</button>
+        <button class="axis-btn active" data-axis="method" type="button">Phương pháp</button>
+        <button class="axis-btn" data-axis="role" type="button">Vai trò</button>
+        <button class="axis-btn" data-axis="fast" type="button">Luồng nhanh</button>
       </div>
       <div id="scenarioList" class="scenario-list"></div>
       <div id="stepChecklist" class="step-checklist"></div>
@@ -37,12 +36,15 @@
 
     <main class="sim-stage">
       <div class="app-frame">
-        <div class="pm-topnav">
-          <div class="pm-proj-pill">
-            <svg class="svg-ic" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
-            <span>HSCV · Hồ sơ công việc</span>
+        <div class="pm-hdr">
+          <div class="pm-prj-switch">
+            <span>HSCV &middot; Hồ sơ công việc</span>
           </div>
           <div id="pmGroups" class="pm-groups"></div>
+          <div class="pm-hdr-right">
+            <button class="btn btn-pri btn-sm" type="button">+ Tạo</button>
+            <span class="pm-av" title="Người dùng mẫu">PM</span>
+          </div>
         </div>
         <div id="pmSubnav" class="pm-subnav"></div>
         <div id="pmContent" class="pm-content"></div>
@@ -53,21 +55,23 @@
   <div id="tourSpotlight" class="tour-spotlight"></div>
   <div id="tourTooltip" class="tour-tooltip" role="dialog" aria-live="polite">
     <div class="tour-tip-top">
-      <span id="tipStepBadge" class="badge badge-pri">Bước 1 / 4</span>
-      <span id="tipTimeBadge" class="badge badge-ok">15 giây</span>
+      <span id="tipStepBadge" class="chip pri">Bước 1 / 4</span>
+      <span id="tipTimeBadge" class="chip ok">15 giây</span>
     </div>
-    <h4 id="tipTitle">Tiêu đề bước</h4>
+    <h3 id="tipTitle">Tiêu đề bước</h3>
     <p id="tipText">Mô tả thao tác</p>
     <div id="tipProtip" class="tour-protip">Mẹo thao tác</div>
     <div class="tour-foot">
       <div id="tipDots" class="tour-dots"></div>
-      <div style="display:flex; gap:6px;">
-        <button id="tipPrev" class="btn btn-sm">Trước</button>
-        <button id="tipNext" class="btn btn-pri btn-sm">Tiếp theo</button>
+      <div style="display:flex;gap:6px;">
+        <button id="tipPrev" class="btn btn-sm" type="button">Trước</button>
+        <button id="tipNext" class="btn btn-pri btn-sm" type="button">Tiếp theo</button>
       </div>
     </div>
   </div>
 
+  <script src="../assets/icons.js"></script>
+  <script src="../assets/nav.js"></script>
   <script src="scenarios.js"></script>
   <script src="app.js"></script>
 </body>

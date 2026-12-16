@@ -3,47 +3,356 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hướng dẫn Sử dụng — VHMT Quản lý dự án phần mềm (vn.vhmt.devpm)</title>
-  <link rel="stylesheet" href="landing/styles.css">
+  <title>Bản đồ Hệ thống &amp; Hướng dẫn — Dự án PM (vn.vhmt.devpm)</title>
+  <link rel="stylesheet" href="assets/theme.css">
+  <style>
+    .hero-panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 26px;
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: center;
+    }
+    .hero-panel h1 { margin: 0 0 10px; font-size: 28px; line-height: 1.25; letter-spacing: -0.02em; }
+    .entry-stack { display: grid; gap: 10px; }
+    .entry-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 15px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--soft);
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .entry-link:hover { border-color: var(--pri); background: var(--sel); }
+    .entry-link strong { display: block; font-size: 14px; color: var(--fg); }
+    .entry-link span { font-size: 12.5px; color: var(--mute); }
+
+    .sec-block { margin-top: 26px; }
+    .sec-title-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .sec-title-row h2 { margin: 0 0 4px; font-size: 20px; }
+    .sec-title-row p { margin: 0; color: var(--mute); font-size: 13.5px; }
+
+    .layer-box {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
+      cursor: pointer;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .layer-box.active { border-color: var(--pri); box-shadow: 0 0 0 3px var(--pri-bg); }
+    .layer-box h3 { margin: 8px 0 6px; font-size: 16px; }
+    .layer-items { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+
+    .detail-banner {
+      margin-top: 12px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: var(--card);
+      border: 1px solid var(--pri-bd);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .sitemap-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .smap-group {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .smap-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--line);
+    }
+    .smap-head h3 { margin: 0; font-size: 14.5px; display: flex; align-items: center; gap: 7px; }
+    .smap-screens { display: flex; flex-wrap: wrap; gap: 6px; }
+    .smap-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: var(--soft);
+      border: 1px solid var(--line);
+      font-size: 12.5px;
+      color: var(--fg2);
+    }
+    .smap-pill:hover { border-color: var(--pri); color: var(--pri-text); background: var(--pri-bg); }
+
+    @media (max-width: 960px) {
+      .hero-panel, .sitemap-grid { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body>
-  <header class="navbar">
-    <div class="container nav-inner">
-      <div class="brand">
-        <span class="brand-icon">
-          <svg class="svg-ic" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><path d="M14 17h7M17.5 14v7"></path></svg>
-        </span>
-        <span>Hướng dẫn Sử dụng · vn.vhmt.devpm<span class="brand-sub">VHMT MyWork Projects Manager Plugin v1.0.0</span></span>
-      </div>
-      <div class="nav-actions">
-        <a class="btn" href="landing/index.html">Landing Page</a>
-        <a class="btn btn-pri" href="guide/index.html">Hướng dẫn HTML Động</a>
-      </div>
-    </div>
-  </header>
+  <div id="siteNav" data-root="." data-page="hub"></div>
 
-  <main class="container" style="padding:28px 20px 44px;">
-    <div class="grid-2" style="margin-bottom:24px;">
-      <a class="card" href="landing/index.html" style="display:block;">
-        <span class="badge badge-pri">Giới thiệu sản phẩm</span>
-        <h2 style="margin:10px 0 6px;">Landing Page Plugin</h2>
-        <p style="margin:0;color:var(--mute);">Tổng quan giá trị, 12 phân hệ, 4 phương pháp quản lý, đối chiếu Kanban ERP và hướng dẫn cài đặt trên VHMT Mywork.</p>
-      </a>
-      <a class="card" href="guide/index.html" style="display:block;">
-        <span class="badge badge-ok">Tương tác trực tiếp</span>
-        <h2 style="margin:10px 0 6px;">Hướng dẫn Sử dụng HTML Động</h2>
-        <p style="margin:0;color:var(--mute);">Mô phỏng đúng giao diện vn.vhmt.devpm kèm Spotlight &amp; Tooltip từng bước theo Phương pháp, Vai trò và Luồng tối giản.</p>
-      </a>
-    </div>
-
-    <div class="card">
-      <h2 style="margin:0 0 12px;font-size:18px;">Sổ tay Hướng dẫn Người dùng</h2>
-      <div class="grid-3" style="gap:12px;">
-        <a class="mini-row" href="docs/phuong-phap.html"><span><strong>01. Theo Phương pháp</strong> — Scrum, Waterfall, Hybrid, Kanban</span><span class="badge badge-pri">HTML</span></a>
-        <a class="mini-row" href="docs/vai-tro.html"><span><strong>02. Theo Vai trò</strong> — Boss, Trưởng phòng, PM, BA, Dev, Tester...</span><span class="badge badge-warn">HTML</span></a>
-        <a class="mini-row" href="docs/luong-toi-gian.html"><span><strong>03. Luồng tối giản</strong> — Quy trình nhanh nhất 30 giây – 5 phút</span><span class="badge badge-ok">HTML</span></a>
+  <main class="container">
+    <section class="hero-panel">
+      <div>
+        <h1>Hiểu toàn bộ hệ thống Dự án PM trong 60 giây</h1>
+        <p class="prose" style="margin:0 0 14px;">
+          Plugin <strong>Quản lý dự án phần mềm (<code>vn.vhmt.devpm</code>)</strong> kết hợp trọn vẹn hai thế giới:
+          <strong>Lớp sản phẩm</strong> (Yêu cầu, Use Case, CSDL, ATTT, Dự toán, Hồ sơ) và <strong>Lớp công việc độc lập</strong> (Kanban, Sprint, Bug),
+          đồng thời tự động gom thành <strong>1 Task Tổng cuối ngày lúc 17:30</strong> gửi về Kanban Làm việc của VHMT Mywork.
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <a class="btn btn-pri" href="guide/index.html" id="heroTourBtn">Mở mô phỏng trực tiếp</a>
+          <a class="btn" href="landing/index.html">Xem trang giới thiệu</a>
+        </div>
       </div>
-    </div>
+
+      <div class="entry-stack">
+        <a class="entry-link" href="docs/phuong-phap.html">
+          <div>
+            <strong>1. Sơ đồ theo Phương pháp quản lý</strong>
+            <span>Scrum, Waterfall (Đầu tư công), Hybrid, Kanban &amp; Phái sinh</span>
+          </div>
+          <span class="chip pri">4 mô hình</span>
+        </a>
+        <a class="entry-link" href="docs/vai-tro.html">
+          <div>
+            <strong>2. Sơ đồ theo Vai trò công việc</strong>
+            <span>Boss, Trưởng phòng, PM, BA, Dev, Tester, DevOps, ATTT, Kế toán</span>
+          </div>
+          <span class="chip warn">9 vai trò</span>
+        </a>
+        <a class="entry-link" href="docs/luong-toi-gian.html">
+          <div>
+            <strong>3. Luồng tối giản nhanh nhất (15s – 5p)</strong>
+            <span>Thao tác ít nhất để xong việc và tự động báo cáo ERP</span>
+          </div>
+          <span class="chip ok">7 luồng</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="sec-block">
+      <div class="sec-title-row">
+        <div>
+          <h2>Sơ đồ 1: Kiến trúc 3 Lớp &amp; Cơ chế Không làm rối Kanban công ty</h2>
+          <p>Bấm vào từng lớp trong sơ đồ bên dưới để xem ranh giới dữ liệu và luồng tự động đồng bộ lúc 17:30.</p>
+        </div>
+      </div>
+
+      <div class="flow-board">
+        <div class="flow-caption">
+          <span>Luồng dữ liệu khép kín trong Plugin &amp; Kênh báo cáo một chiều sang ERP</span>
+          <span class="chip pri">Bấm từng khối để xem giải thích</span>
+        </div>
+        <div class="grid-3" style="align-items:stretch;">
+          <div class="layer-box active" data-layer="product" tabindex="0">
+            <span class="chip pri">Lớp 1 · Trong Plugin</span>
+            <h3>Lớp Sản phẩm &amp; Hồ sơ</h3>
+            <p style="margin:0;font-size:13px;color:var(--fg2);">Quản lý thiết kế, chất lượng, an toàn thông tin và tài chính dự án.</p>
+            <div class="layer-items">
+              <span class="chip">Phân hệ &amp; Yêu cầu</span>
+              <span class="chip">Use Case 9 tab</span>
+              <span class="chip">Đồ thị &amp; CSDL CRUD</span>
+              <span class="chip">Testcase &amp; Bug</span>
+              <span class="chip">ATTT 27 tiêu chí</span>
+              <span class="chip">Dự toán UCP / TMĐT</span>
+              <span class="chip">BC KTKT &amp; 23 Hồ sơ</span>
+            </div>
+          </div>
+
+          <div class="layer-box" data-layer="execution" tabindex="0">
+            <span class="chip ok">Lớp 2 · Trong Plugin</span>
+            <h3>Hệ thống Công việc Độc lập</h3>
+            <p style="margin:0;font-size:13px;color:var(--fg2);">Đủ Kanban, Danh sách, Bảng, Timeline, Sprint và Nhật ký giờ cho đội kỹ thuật.</p>
+            <div class="layer-items">
+              <span class="chip">Backlog &amp; Sprint</span>
+              <span class="chip">Kanban 6 cột</span>
+              <span class="chip">Ngày dự kiến / thực tế</span>
+              <span class="chip">Chủ trì / Theo dõi</span>
+              <span class="chip">Phụ thuộc vòng lặp</span>
+              <span class="chip">Nhật ký giờ (Time log)</span>
+              <span class="chip">Duyệt báo cáo ngày</span>
+            </div>
+          </div>
+
+          <div class="layer-box" data-layer="erp" tabindex="0">
+            <span class="chip warn">Lớp 3 · Kanban Làm việc VHMT</span>
+            <h3>Kênh Báo cáo Task Tổng 17:30</h3>
+            <p style="margin:0;font-size:13px;color:var(--fg2);">Chỉ nhận 1 Task Tổng/người/loại/ngày ở trạng thái Xem xét, kèm checklist tham chiếu.</p>
+            <div class="layer-items">
+              <span class="chip">Tự gom mỗi 15 phút</span>
+              <span class="chip">Không trùng task</span>
+              <span class="chip">Checklist tự tick Xong</span>
+              <span class="chip">Duyệt cả ngày 1 chạm</span>
+              <span class="chip">Tính KPI &amp; Chấm công</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="layerDetail" class="detail-banner"></div>
+      </div>
+    </section>
+
+    <section class="sec-block">
+      <div class="sec-title-row">
+        <div>
+          <h2>Sơ đồ 2: Cây Quyết định Chọn Phương pháp Quản lý</h2>
+          <p>Trả lời 1 câu hỏi về tính chất dự án để biết ngay bộ màn hình tối ưu cần sử dụng.</p>
+        </div>
+        <a class="btn btn-sm" href="docs/phuong-phap.html">Xem sơ đồ chi tiết 4 phương pháp</a>
+      </div>
+
+      <div class="flow-board">
+        <div class="flow-row" style="align-items:center;">
+          <div class="flow-gate">
+            <strong>Dự án của bạn thuộc loại nào?</strong>
+            <span>Chọn ngay khi tạo dự án mới (có thể đổi sau)</span>
+          </div>
+          <div class="flow-arrow" id="arrowIcon1"></div>
+          <div style="display:grid;gap:10px;">
+            <a class="flow-node" href="docs/phuong-phap.html#waterfall" style="max-width:none;">
+              <div class="flow-node-head">
+                <span class="flow-node-title">Ngân sách Nhà nước / Đầu tư công / Hồ sơ nghiệm thu chặt</span>
+                <span class="chip pri">Waterfall</span>
+              </div>
+              <p class="flow-node-desc">Dùng đủ Baseline, Tính ngược TMĐT, BC KTKT AI, ATTT 27 tiêu chí và 23 Hồ sơ nghiệm thu (.zip).</p>
+            </a>
+            <a class="flow-node" href="docs/phuong-phap.html#scrum" style="max-width:none;">
+              <div class="flow-node-head">
+                <span class="flow-node-title">Startup / Sản phẩm nội bộ thay đổi nhanh theo tuần</span>
+                <span class="chip ok">Scrum / Agile</span>
+              </div>
+              <p class="flow-node-desc">Tập trung Backlog, Sprint Capacity, Kanban, Burndown/Velocity, Test Run và Release nhanh.</p>
+            </a>
+            <a class="flow-node" href="docs/phuong-phap.html#hybrid" style="max-width:none;">
+              <div class="flow-node-head">
+                <span class="flow-node-title">Hợp đồng có mốc bàn giao cố định, đội Dev chạy Sprint</span>
+                <span class="chip warn">Hybrid</span>
+              </div>
+              <p class="flow-node-desc">Quản lý Mốc hợp đồng, CR &amp; EVM bên ngoài; thực thi Sprint 2 tuần bên trong.</p>
+            </a>
+            <a class="flow-node" href="docs/phuong-phap.html#kanban" style="max-width:none;">
+              <div class="flow-node-head">
+                <span class="flow-node-title">Triển khai cho khách hàng mới từ sản phẩm gốc / Bảo trì</span>
+                <span class="chip vio">Kanban &amp; Phái sinh</span>
+              </div>
+              <p class="flow-node-desc">Dùng Fork hoặc Tham chiếu từ dự án cha, vận hành luồng Kanban liên tục không cần Sprint.</p>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec-block">
+      <div class="sec-title-row">
+        <div>
+          <h2>Sơ đồ 3: Bản đồ Điều hướng 9 Nhóm &times; 40 Màn hình Thật</h2>
+          <p>Khớp 100% với thanh điều hướng trên cùng của plugin. Bấm vào bất kỳ màn hình nào để mở trong trình mô phỏng.</p>
+        </div>
+      </div>
+      <div id="sitemapGrid" class="sitemap-grid"></div>
+    </section>
   </main>
+
+  <div id="siteFooter" data-root="."></div>
+
+  <script src="assets/icons.js"></script>
+  <script src="assets/nav.js"></script>
+  <script>
+    'use strict';
+    const LAYERS = {
+      product: {
+        title: 'Lớp Sản phẩm & Hồ sơ — Nguồn sự thật về thiết kế và nghiệm thu',
+        text: 'Mọi yêu cầu (YC), Use Case (UC), bảng CSDL (CRUD), kịch bản kiểm thử, đánh giá ATTT và dự toán UCP đều liên kết chặt với nhau. Khi bạn sửa 1 Use Case, ma trận truy vết và điểm UCP tự động cập nhật theo.',
+        cta: 'Thử phân tích & Use Case',
+        href: 'guide/index.html?axis=role&scenario=role-ba'
+      },
+      execution: {
+        title: 'Lớp Công việc Độc lập — Đội kỹ thuật làm việc chi tiết không lo làm rối ERP',
+        text: 'Quản trị dự án, Dev và Tester thao tác trực tiếp trên Kanban, Backlog, Sprint, Time Log và Bug. Mọi thay đổi trạng thái (như kéo Đang làm tự ghi actual_start) đều lưu vết lịch sử và ghi nhận vào nhật ký hoạt động.',
+        cta: 'Thử Kanban & Sprint',
+        href: 'guide/index.html?axis=method&scenario=method-scrum'
+      },
+      erp: {
+        title: 'Kênh Báo cáo ERP 17:30 — Tự động gom 1 Task Tổng, duyệt cả ngày trong 15 giây',
+        text: 'Cuối ngày (hoặc chế độ live), plugin gom các hoạt động theo (nhân sự, dự án, loại việc, ngày) thành 1 Task Tổng ở trạng thái Xem xét trên Kanban Làm việc. Trưởng phòng bấm "Duyệt cả ngày" trong plugin để chuyển toàn bộ sang Xong.',
+        cta: 'Thử Duyệt báo cáo ngày',
+        href: 'guide/index.html?axis=fast&scenario=fast-approver'
+      }
+    };
+
+    const SITEMAP = [
+      { id: 'overview', label: 'Tổng quan', icon: 'home', screens: [['Danh mục dự án', 'portfolio'], ['Tổng quan dự án', 'dashboard']] },
+      { id: 'analysis', label: 'Phân tích', icon: 'layers', screens: [['Phân hệ', 'modules'], ['Yêu cầu & CR', 'requirements'], ['Ma trận YC → UC', 'traceability'], ['Use case (9 tab)', 'usecases'], ['Đồ thị chức năng', 'graph'], ['Tác nhân', 'actors'], ['Mô hình dữ liệu', 'datamodel'], ['Phi chức năng', 'nfr'], ['Kiến trúc', 'architecture']] },
+      { id: 'delivery', label: 'Công việc', icon: 'task', screens: [['Công việc (Kanban)', 'tasks'], ['Backlog', 'backlog'], ['Bảng Sprint', 'sprint'], ['Kế hoạch (Gantt)', 'timeline'], ['Nguồn lực', 'resources'], ['Nhật ký & Task tổng', 'worklog'], ['Duyệt báo cáo ngày', 'approvals'], ['Việc của tôi', 'myplan']] },
+      { id: 'quality', label: 'Kiểm thử', icon: 'test', screens: [['Bộ Testcase', 'testcases'], ['Kịch bản UAT/OAT', 'scenarios'], ['Đợt kiểm thử', 'testruns'], ['Bugs', 'bugs'], ['Quản lý sửa lỗi', 'bugfix']] },
+      { id: 'security', label: 'ATTT', icon: 'shield', screens: [['Đánh giá 27 tiêu chí TCVN 11930', 'security']] },
+      { id: 'ops', label: 'Triển khai', icon: 'server', screens: [['Môi trường & Hạ tầng', 'environments'], ['Phát hành & Deploy', 'releases'], ['Bên liên quan', 'parties'], ['Đào tạo', 'trainings']] },
+      { id: 'finance', label: 'Hồ sơ & dự toán', icon: 'doc', screens: [['Hồ sơ chứng từ', 'documents'], ['Dự toán UCP', 'estimate'], ['Tính ngược TMĐT', 'reverse'], ['BC KTKT (AI)', 'ktkt'], ['Bàn giao & Thanh toán', 'handover']] },
+      { id: 'reports', label: 'Báo cáo', icon: 'chart', screens: [['Tiến độ EVM', 'progress'], ['Cảnh báo tự động', 'alerts'], ['Báo cáo định kỳ', 'periodic']] },
+      { id: 'config', label: 'Cấu hình', icon: 'gear', screens: [['Cấu hình dự án & Quy tắc ERP', 'settings']] }
+    ];
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const a1 = document.getElementById('arrowIcon1');
+      if (a1) a1.innerHTML = window.vhmtIcon('arrowr', 22);
+
+      const detailEl = document.getElementById('layerDetail');
+      function selectLayer(key) {
+        document.querySelectorAll('.layer-box').forEach((b) => b.classList.toggle('active', b.dataset.layer === key));
+        const d = LAYERS[key];
+        detailEl.innerHTML = `
+          <div style="max-width:56ch;">
+            <strong style="display:block;font-size:14.5px;margin-bottom:4px;">${d.title}</strong>
+            <span style="font-size:13.5px;color:var(--fg2);display:block;max-width:56ch;">${d.text}</span>
+          </div>
+          <a class="btn btn-pri" href="${d.href}">${d.cta}</a>
+        `;
+      }
+      document.querySelectorAll('.layer-box').forEach((b) => {
+        b.addEventListener('click', () => selectLayer(b.dataset.layer));
+        b.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectLayer(b.dataset.layer); } });
+      });
+      selectLayer('product');
+
+      const sg = document.getElementById('sitemapGrid');
+      sg.innerHTML = SITEMAP.map((g) => `
+        <div class="smap-group">
+          <div class="smap-head">
+            <h3>${window.vhmtIcon(g.icon, 16)} ${g.label}</h3>
+            <span class="chip">${g.screens.length} màn</span>
+          </div>
+          <div class="smap-screens">
+            ${g.screens.map(([label, view]) => `<a class="smap-pill" href="guide/index.html?mode=explore&group=${g.id}&view=${view}">${label}</a>`).join('')}
+          </div>
+        </div>
+      `).join('');
+    });
+  </script>
 </body>
 </html>

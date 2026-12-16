@@ -3,111 +3,281 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hướng dẫn theo Phương pháp Quản lý — vn.vhmt.devpm</title>
-  <link rel="stylesheet" href="doc.css">
+  <title>Hướng dẫn theo Phương pháp Quản lý — Dự án PM (vn.vhmt.devpm)</title>
+  <link rel="stylesheet" href="../assets/theme.css">
+  <style>
+    .method-card {
+      padding: 22px 0 8px;
+      border-top: 1px solid var(--line);
+      display: grid;
+      gap: 14px;
+      scroll-margin-top: 74px;
+    }
+    .method-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .method-head h2 { margin: 0; font-size: 20px; }
+    .scope-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      padding: 10px 12px;
+      background: var(--soft);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-size: 13px;
+    }
+  </style>
 </head>
 <body>
-  <header class="navbar">
-    <div class="nav-inner">
-      <a href="../index.html" class="brand">
-        <span class="brand-icon"><svg class="svg-ic" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><path d="M14 17h7M17.5 14v7"></path></svg></span>
-        <span>Sổ tay Hướng dẫn · Theo Phương pháp</span>
-      </a>
-      <div class="nav-actions">
-        <button id="themeToggle" class="btn btn-icon" title="Đổi Sáng/Tối" aria-label="Đổi giao diện"><svg class="svg-ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg></button>
-        <a class="btn" href="../index.html">Cổng tài liệu</a>
-        <a class="btn btn-pri" href="../guide/index.html?axis=method">Mô phỏng HTML</a>
-      </div>
-    </div>
-  </header>
+  <div id="siteNav" data-root=".." data-page="method"></div>
 
   <div class="doc-layout">
     <aside class="doc-toc">
-      <h3>Mục lục</h3>
+      <h2>4 Phương pháp</h2>
       <a href="#scrum">1. Scrum / Agile</a>
       <a href="#waterfall">2. Waterfall / Đầu tư công</a>
       <a href="#hybrid">3. Hybrid (Mốc + Sprint)</a>
       <a href="#kanban">4. Kanban / Phái sinh</a>
-      <hr style="border:none;border-top:1px solid var(--line);margin:10px 0;">
-      <a href="vai-tro.html">Xem Theo Vai trò</a>
-      <a href="luong-toi-gian.html">Xem Luồng tối giản</a>
     </aside>
 
     <main class="doc-main">
-      <div class="doc-hero">
-        <span class="badge badge-pri">4 Phương pháp quản lý</span>
-        <h1>Hướng dẫn Sử dụng theo Phương pháp Quản lý</h1>
-        <p>Chọn phương pháp phù hợp ngay khi tạo dự án để vận hành đúng quy trình mà không làm dư thừa thao tác.</p>
+      <div class="card">
+        <h1 style="margin:0 0 8px;font-size:26px;">Sơ đồ Vận hành theo Phương pháp Quản lý</h1>
+        <p class="prose" style="margin:0;">
+          Mỗi dự án có một nhịp độ khác nhau. Thay vì ép mọi người dùng đủ cả 40 màn hình, hãy chọn đúng mô hình bên dưới để xem
+          <strong>luồng sơ đồ chuẩn</strong> và <strong>nhóm màn hình cốt lõi</strong> cần dùng.
+        </p>
       </div>
 
-      <section id="scrum" class="doc-section">
-        <div class="sec-top">
-          <h2>1. Scrum / Agile (Startup &amp; Sản phẩm lặp)</h2>
-          <a class="btn btn-pri" href="../guide/index.html?axis=method&scenario=method-scrum">Thử trên Mô phỏng</a>
+      <!-- 1. SCRUM -->
+      <section id="scrum" class="method-card">
+        <div class="method-head">
+          <div>
+            <h2>1. Scrum / Agile (Startup &amp; Sản phẩm lặp 1–2 tuần)</h2>
+            <span style="color:var(--mute);font-size:13.5px;">Phù hợp sản phẩm mới, yêu cầu thay đổi liên tục theo từng vòng lặp.</span>
+          </div>
+          <a class="btn btn-pri" href="../guide/index.html?axis=method&scenario=method-scrum">Chạy mô phỏng Scrum</a>
         </div>
-        <p class="meta">Phù hợp: Dự án startup, sản phẩm nội bộ, chu kỳ phát hành 1–2 tuần.</p>
-        <ol class="step-list">
-          <li><strong>Khởi tạo &amp; Backlog:</strong> Tạo dự án chọn phương pháp Scrum, tách Yêu cầu thành Use Case rồi bấm <em>Tách thành công việc</em> để đẩy vào Backlog.</li>
-          <li><strong>Lập kế hoạch Sprint:</strong> Tạo Sprint mới (mục tiêu, ngày, Capacity), kéo việc từ Backlog vào Sprint, kiểm tra tải nguồn lực và bấm <em>Bắt đầu Sprint</em>.</li>
-          <li><strong>Thực thi hằng ngày:</strong> Dev kéo thẻ sang <em>Đang làm</em> (tự ghi <code>actual_start</code>), tick checklist, log giờ thực tế và chuyển <em>Xem xét / Xong</em>.</li>
-          <li><strong>Kiểm thử trong Sprint:</strong> Tester chạy Đợt test gắn bản build; Fail tạo trực tiếp Bug, Dev sửa xong Tester bấm Retest để đóng Bug.</li>
-          <li><strong>Đóng Sprint &amp; Phát hành:</strong> Xem biểu đồ Burndown &amp; Velocity, bấm <em>Đóng Sprint</em> (task chưa xong tự chuyển về Backlog/Sprint sau); DevOps Freeze &rarr; Publish.</li>
-          <li><strong>17:30 Tự động báo cáo ERP:</strong> Plugin gom toàn bộ hoạt động trong ngày thành Task Tổng gửi sang Kanban Làm việc để Trưởng phòng duyệt 1 chạm.</li>
-        </ol>
+
+        <div class="flow-board">
+          <div class="flow-caption">
+            <span>Sơ đồ vòng lặp Sprint khép kín</span>
+            <span class="chip ok">Chu kỳ 1–2 tuần</span>
+          </div>
+          <div class="flow-row">
+            <div class="flow-node">
+              <div class="flow-node-head"><span class="flow-step-num">1</span><span class="chip pri">BA / PM</span></div>
+              <div class="flow-node-title">Yêu cầu &rarr; Backlog</div>
+              <div class="flow-node-path">Phân tích &rarr; YC &rarr; UC</div>
+              <p class="flow-node-desc">Tách Use Case rồi bấm <em>Tách công việc</em> đẩy thẳng vào Backlog.</p>
+            </div>
+            <div class="flow-arrow" data-arrow></div>
+            <div class="flow-node">
+              <div class="flow-node-head"><span class="flow-step-num">2</span><span class="chip pri">PM</span></div>
+              <div class="flow-node-title">Lập &amp; Mở Sprint</div>
+              <div class="flow-node-path">Công việc &rarr; Sprint</div>
+              <p class="flow-node-desc">Kéo việc vào Sprint vừa mức Capacity (giờ), bấm <em>Bắt đầu Sprint</em>.</p>
+            </div>
+            <div class="flow-arrow" data-arrow></div>
+            <div class="flow-node">
+              <div class="flow-node-head"><span class="flow-step-num">3</span><span class="chip ok">Dev</span></div>
+              <div class="flow-node-title">Kanban &amp; Log giờ</div>
+              <div class="flow-node-path">Công việc &rarr; Của tôi</div>
+              <p class="flow-node-desc">Kéo <em>Đang làm</em> (tự ghi <code>actual_start</code>), hoàn thành checklist, log giờ.</p>
+            </div>
+            <div class="flow-arrow" data-arrow></div>
+            <div class="flow-gate">
+              <strong>4. Kiểm thử Đợt test</strong>
+              <span>Pass &rarr; Đóng việc</span>
+              <span>Fail &rarr; Sinh Bug + Fix Task</span>
+            </div>
+            <div class="flow-arrow" data-arrow></div>
+            <div class="flow-node ok-node">
+              <div class="flow-node-head"><span class="flow-step-num">5</span><span class="chip ok">DevOps / PM</span></div>
+              <div class="flow-node-title">Đóng Sprint &amp; Release</div>
+              <div class="flow-node-path">Triển khai &rarr; Phát hành</div>
+              <p class="flow-node-desc">Việc chưa xong tự về Sprint sau; Freeze &rarr; Publish bản build.</p>
+            </div>
+            <div class="flow-arrow" data-arrow></div>
+            <div class="flow-node auto">
+              <div class="flow-node-head"><span class="flow-step-num">A</span><span class="chip pri">Tự động 17:30</span></div>
+              <div class="flow-node-title">Task Tổng ERP</div>
+              <div class="flow-node-path">Công việc &rarr; Duyệt ngày</div>
+              <p class="flow-node-desc">Tự gom việc đã làm gửi Kanban chung để Trưởng phòng duyệt 1 chạm.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="scope-strip">
+          <strong>Màn hình dùng chính:</strong>
+          <span class="chip pri">Yêu cầu &amp; Use case</span>
+          <span class="chip pri">Backlog &amp; Sprint</span>
+          <span class="chip pri">Công việc (Kanban)</span>
+          <span class="chip pri">Đợt test &amp; Bug</span>
+          <span class="chip pri">Phát hành</span>
+          <span class="chip">Có thể ẩn Dự toán UCP / BC KTKT nếu không cần</span>
+        </div>
       </section>
 
-      <section id="waterfall" class="doc-section">
-        <div class="sec-top">
-          <h2>2. Waterfall / Đầu tư công &amp; Dự án Nhà nước</h2>
-          <a class="btn btn-pri" href="../guide/index.html?axis=method&scenario=method-waterfall">Thử trên Mô phỏng</a>
+      <!-- 2. WATERFALL -->
+      <section id="waterfall" class="method-card">
+        <div class="method-head">
+          <div>
+            <h2>2. Waterfall / Đầu tư công &amp; Dự án Nhà nước</h2>
+            <span style="color:var(--mute);font-size:13.5px;">Phù hợp dự án ngân sách, hợp đồng trọn gói cần đủ dự toán, ATTT và 23 hồ sơ nghiệm thu.</span>
+          </div>
+          <a class="btn btn-pri" href="../guide/index.html?axis=method&scenario=method-waterfall">Chạy mô phỏng Waterfall</a>
         </div>
-        <p class="meta">Phù hợp: Dự án hợp đồng/ngân sách nhà nước cần đủ dự toán UCP, Tính ngược TMĐT, BC KTKT, ATTT cấp độ 3 và 23 hồ sơ nghiệm thu.</p>
-        <ol class="step-list">
-          <li><strong>Tổ chức &amp; Bên liên quan:</strong> Khai báo Chủ đầu tư, Nhà thầu, Tư vấn, Tổ nghiệm thu, Mốc hợp đồng và Tổng mức đầu tư (TMĐT).</li>
-          <li><strong>Phân tích &amp; Chốt Baseline:</strong> Dùng <em>AI tách yêu cầu</em> từ TOR, nạp 13 nhóm Phi chức năng (NFR), gửi xác nhận theo bên, đặc tả Use Case 9 tab và chốt Baseline.</li>
-          <li><strong>Dự toán &amp; BC KTKT:</strong> Chạy <em>Tính ngược từ TMĐT</em> (hoặc tính xuôi UCP), áp thành dự toán, xuất Excel đa sheet; sau đó dùng AI soạn Báo cáo KTKT và xuất <code>.docx</code>.</li>
-          <li><strong>Thi công, Kiểm thử &amp; ATTT:</strong> Theo dõi tiến độ Gantt/Timeline, chạy kiểm thử UAT/OAT và đánh giá <strong>27 tiêu chí ATTT TCVN 11930</strong> (chuyển mục chưa đạt thành việc khắc phục).</li>
-          <li><strong>Nghiệm thu &amp; 23 Hồ sơ:</strong> Sinh tự động bộ 23 hồ sơ nghiệm thu từ dữ liệu thật, duyệt từng khối và đóng gói tải về <code>.zip</code>; ghi nhận đào tạo, bàn giao và thanh toán.</li>
-        </ol>
+
+        <div class="flow-board">
+          <div class="flow-caption">
+            <span>Sơ đồ 6 cổng giai đoạn tuần tự (Gate Pipeline)</span>
+            <span class="chip warn">Tuân thủ hồ sơ &amp; pháp lý</span>
+          </div>
+          <div class="flow-row">
+            <div class="flow-node">
+              <div class="flow-node-head"><span class="flow-step-num">1</span><span class="chip pri">PM / Kế toán</span></div>
+              <div class="flow-node-title">Tổ chức &amp; TMĐT</div>
+              <div class="flow-node-path">Triển khai &rarr; Bên liên quan</div>
+              <p class="flow-node-desc">Khai báo Chủ đầu tư, Tổ nghiệm thu, Mốc hợp đồng và TMĐT.</p>
+            </div>
+            <div class="flow-arrow" data-arrow></div>
+            <div class="flow-node auto">
+              <div class="flow-node-head"><span class="flow-step-num">2</span><span class="chip vio">BA + AI</span></div>
+              <div class="flow-node-title">TOR &rarr; YC, UC, NFR</div>
+              <div class="flow-node-path">Phân tích &rarr; Yêu cầu</div>
+              <p class="flow-node-desc">AI tách TOR, nạp 13 nhóm NFR, đặc tả UC 9 tab, khoá Baseline.</p>
+            </div>
+            <div class="flow-arrow" data-arrow></div>
+            <div class="flow-node">
+              <div class="flow-node-head"><span class="flow-step-num">3</span><span class="chip warn">Kế toán / BA</span></div>
+              <div class="flow-node-title">Tính ngược TMĐT &amp; KTKT</div>
+              <div class="flow-node-path">Hồ sơ &amp; dự toán &rarr; Tính ngược</div>
+              <p class="flow-node-desc">Giải lặp TMĐT ra G/AUCP, xuất Excel và AI soạn BC KTKT (.docx).</p>
+            </div>
+            <div class="flow-arrow" data-arrow></div>
+            <div class="flow-node">
+              <div class="flow-node-head"><span class="flow-step-num">4</span><span class="chip bad">Dev / Tester / ATTT</span></div>
+              <div class="flow-node-title">Thi công, UAT &amp; ATTT</div>
+              <div class="flow-node-path">ATTT &rarr; Đánh giá</div>
+              <p class="flow-node-desc">Chạy Gantt, UAT/OAT và chấm 27 tiêu chí ATTT TCVN 11930.</p>
+            </div>
+            <div class="flow-arrow" data-arrow></div>
+            <div class="flow-node ok-node">
+              <div class="flow-node-head"><span class="flow-step-num">5</span><span class="chip ok">BA / Kế toán</span></div>
+              <div class="flow-node-title">23 Hồ sơ &amp; Thanh toán</div>
+              <div class="flow-node-path">Hồ sơ &amp; dự toán &rarr; Hồ sơ</div>
+              <p class="flow-node-desc">Sinh bộ 23 hồ sơ nghiệm thu, xuất ZIP, bàn giao và thanh toán.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="scope-strip">
+          <strong>Điểm mạnh nhất cho Đầu tư công:</strong>
+          <span class="chip ok">Tính ngược TMĐT hội tụ</span>
+          <span class="chip ok">27 tiêu chí ATTT Cấp độ 3</span>
+          <span class="chip ok">23 Mẫu hồ sơ nghiệm thu (.docx/.zip)</span>
+          <span class="chip ok">13 nhóm NFR xác nhận theo bên</span>
+        </div>
       </section>
 
-      <section id="hybrid" class="doc-section">
-        <div class="sec-top">
-          <h2>3. Hybrid (Mốc Hợp đồng + Thực thi Sprint)</h2>
-          <a class="btn btn-pri" href="../guide/index.html?axis=method&scenario=method-hybrid">Thử trên Mô phỏng</a>
+      <!-- 3. HYBRID -->
+      <section id="hybrid" class="method-card">
+        <div class="method-head">
+          <div>
+            <h2>3. Hybrid (Mốc Hợp đồng bên ngoài + Sprint 2 tuần bên trong)</h2>
+            <span style="color:var(--mute);font-size:13.5px;">Phù hợp dự án gia công, tích hợp có ngày bàn giao cứng nhưng đội kỹ thuật chạy Agile.</span>
+          </div>
+          <a class="btn btn-pri" href="../guide/index.html?axis=method&scenario=method-hybrid">Chạy mô phỏng Hybrid</a>
         </div>
-        <p class="meta">Phù hợp: Dự án gia công/tích hợp có mốc giao hàng cố định theo hợp đồng nhưng đội kỹ thuật chạy Sprint ngắn.</p>
-        <ol class="step-list">
-          <li><strong>Quản lý Mốc &amp; Baseline:</strong> PM tạo các mốc bàn giao/thanh toán trên Tổng quan và theo dõi chỉ số SPI/CPI.</li>
-          <li><strong>Kiểm soát Yêu cầu thay đổi (CR):</strong> BA quản lý phiên bản Use Case (v1.0, v1.1), đánh giá tác động qua Đồ thị chức năng và Ma trận truy vết.</li>
-          <li><strong>Thực thi Sprint gắn Mốc:</strong> Dev và Tester chạy Sprint 2 tuần như Scrum; mỗi công việc đều liên kết về Mốc bàn giao tương ứng.</li>
-        </ol>
+
+        <div class="swimlane">
+          <div class="swim-row">
+            <div class="swim-lane-label">Làn Quản trị &amp; Hợp đồng<span class="swim-lane-sub">PM / Lãnh đạo / BA</span></div>
+            <div class="swim-cells">
+              <div class="flow-node"><div class="flow-node-title">Chốt Mốc bàn giao</div><p class="flow-node-desc">Tạo mốc Phase / Delivery / Payment trên Tổng quan.</p></div>
+              <div class="flow-arrow" data-arrow></div>
+              <div class="flow-node"><div class="flow-node-title">Quản lý CR &amp; Phiên bản UC</div><p class="flow-node-desc">Mọi thay đổi tạo CR đánh giá chi phí/ngày, nâng bản UC v1.1.</p></div>
+              <div class="flow-arrow" data-arrow></div>
+              <div class="flow-node ok-node"><div class="flow-node-title">Theo dõi EVM (SPI / CPI)</div><p class="flow-node-desc">Báo cáo tiến độ giữ đúng cam kết ngày bàn giao hợp đồng.</p></div>
+            </div>
+          </div>
+          <div class="swim-row">
+            <div class="swim-lane-label">Làn Thực thi Kỹ thuật<span class="swim-lane-sub">Dev / Tester / DevOps</span></div>
+            <div class="swim-cells">
+              <div class="flow-node"><div class="flow-node-title">Gắn Task vào Mốc</div><p class="flow-node-desc">Task dự án liên kết trực tiếp <code>milestone_id</code>.</p></div>
+              <div class="flow-arrow" data-arrow></div>
+              <div class="flow-node"><div class="flow-node-title">Chạy Sprint 2 tuần</div><p class="flow-node-desc">Thực thi Kanban, Test Run và sửa Bug theo nhịp Sprint.</p></div>
+              <div class="flow-arrow" data-arrow></div>
+              <div class="flow-node auto"><div class="flow-node-title">Publish Release = Done Mốc</div><p class="flow-node-desc">Phát hành bản build tự động đánh dấu hoàn thành Mốc liên kết.</p></div>
+            </div>
+          </div>
+        </div>
       </section>
 
-      <section id="kanban" class="doc-section">
-        <div class="sec-top">
-          <h2>4. Kanban / Dự án Phái sinh &amp; Bảo trì</h2>
-          <a class="btn btn-pri" href="../guide/index.html?axis=method&scenario=method-kanban">Thử trên Mô phỏng</a>
+      <!-- 4. KANBAN & DERIVATIVE -->
+      <section id="kanban" class="method-card">
+        <div class="method-head">
+          <div>
+            <h2>4. Kanban / Dự án Phái sinh &amp; Bảo trì</h2>
+            <span style="color:var(--mute);font-size:13.5px;">Triển khai cho khách hàng mới từ sản phẩm lõi hoặc vận hành bảo trì liên tục không cần Sprint.</span>
+          </div>
+          <a class="btn btn-pri" href="../guide/index.html?axis=method&scenario=method-kanban">Chạy mô phỏng Kanban</a>
         </div>
-        <p class="meta">Phù hợp: Nâng cấp, bảo trì hoặc triển khai cho khách hàng mới dựa trên sản phẩm lõi đã có.</p>
-        <ol class="step-list">
-          <li><strong>Tạo dự án Phái sinh:</strong> Từ dự án gốc, bấm <em>Tạo dự án con</em> và chọn <strong>Tham chiếu</strong> (kế thừa động) hoặc <strong>Fork</strong> (sao chép toàn bộ phân hệ, Use Case, CSDL, CRUD).</li>
-          <li><strong>Vận hành Kanban liên tục:</strong> Không cần tạo Sprint; công việc và Bug chạy thẳng qua các cột trạng thái (có thể tuỳ biến cột theo dự án).</li>
-          <li><strong>Kiểm soát Hạ tầng &amp; Sự cố:</strong> Theo dõi chứng chỉ SSL sắp hết hạn, log sự cố sản xuất và phát hành bản vá nhanh.</li>
-        </ol>
+
+        <div class="flow-board">
+          <div class="flow-caption">
+            <span>Sơ đồ Rẽ nhánh Dự án Phái sinh &amp; Luồng Kanban liên tục</span>
+            <span class="chip vio">Kế thừa không làm lại từ đầu</span>
+          </div>
+          <div class="flow-row" style="align-items:center;">
+            <div class="flow-node">
+              <div class="flow-node-head"><span class="flow-step-num">1</span><span class="chip pri">Dự án Gốc</span></div>
+              <div class="flow-node-title">Sản phẩm lõi (HSCV)</div>
+              <div class="flow-node-path">Tổng quan &rarr; Danh mục</div>
+              <p class="flow-node-desc">Đã có sẵn cây Phân hệ, Use Case, CSDL và ma trận CRUD.</p>
+            </div>
+            <div class="flow-arrow" data-arrow></div>
+            <div class="flow-gate">
+              <strong>2. Chọn chế độ tách</strong>
+              <span><strong>Tham chiếu:</strong> Xem chỉ đọc dữ liệu cha</span>
+              <span><strong>Fork:</strong> Nhân bản để sửa riêng</span>
+            </div>
+            <div class="flow-arrow" data-arrow></div>
+            <div class="flow-node">
+              <div class="flow-node-head"><span class="flow-step-num">3</span><span class="chip ok">Đội Bảo trì</span></div>
+              <div class="flow-node-title">Luồng Kanban liên tục</div>
+              <div class="flow-node-path">Công việc &rarr; Công việc</div>
+              <p class="flow-node-desc">Bỏ qua Sprint; xử lý thẳng yêu cầu &amp; sự cố qua các cột.</p>
+            </div>
+            <div class="flow-arrow" data-arrow></div>
+            <div class="flow-node ok-node">
+              <div class="flow-node-head"><span class="flow-step-num">4</span><span class="chip warn">DevOps</span></div>
+              <div class="flow-node-title">Vá lỗi &amp; Cảnh báo SSL</div>
+              <div class="flow-node-path">Triển khai &rarr; Hạ tầng</div>
+              <p class="flow-node-desc">Theo dõi hạn chứng chỉ SSL/Domain và phát hành bản vá nhanh.</p>
+            </div>
+          </div>
+        </div>
       </section>
     </main>
   </div>
+
+  <div id="siteFooter" data-root=".."></div>
+  <script src="../assets/icons.js"></script>
+  <script src="../assets/nav.js"></script>
   <script>
-    (function(){
-      var t = localStorage.getItem('devpm_docs_theme') || 'light';
-      document.documentElement.setAttribute('data-theme', t);
-      document.getElementById('themeToggle').addEventListener('click', function(){
-        var n = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-        document.documentElement.setAttribute('data-theme', n);
-        localStorage.setItem('devpm_docs_theme', n);
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('[data-arrow]').forEach((el) => {
+        el.innerHTML = window.vhmtIcon('arrowr', 20);
       });
-    })();
+    });
   </script>
 </body>
 </html>
