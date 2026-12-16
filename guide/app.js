@@ -391,12 +391,28 @@ function renderViewBody(viewId) {
           <div class="kpi-box"><span>UC TB tương đương</span><strong>${s.reverseDone ? '64 UC' : '—'}</strong></div>
         </div>`;
 
+    case 'settings':
+      return `
+        <div class="pm-header-row">
+          <h2 class="pm-title">Cấu hình Dự án &amp; Quy tắc ERP <span class="chip pri">HSCV</span></h2>
+          <div class="pm-actions"><button class="btn btn-pri btn-sm" type="button">Lưu cấu hình</button></div>
+        </div>
+        <div class="pm-card">
+          <table class="pm-table">
+            <thead><tr><th>Loại hoạt động</th><th>Chế độ đồng bộ</th><th>Giờ chốt</th><th>Trạng thái tạo ERP</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Sửa bug (bug_fix)</strong></td><td>Cuối ngày (end_of_day)</td><td>17:30</td><td><span class="chip warn">Xem xét</span></td></tr>
+              <tr><td><strong>Log bug (bug_log)</strong></td><td>Cuối ngày (end_of_day)</td><td>17:30</td><td><span class="chip warn">Xem xét</span></td></tr>
+              <tr><td><strong>Chạy Test (tc_run)</strong></td><td>Trực tiếp (live)</td><td>Ngay lập tức</td><td><span class="chip ok">Xong</span></td></tr>
+            </tbody>
+          </table>
+        </div>`;
+
     case 'ktkt':
     case 'documents':
     case 'handover':
     case 'alerts':
     case 'periodic':
-    case 'settings':
     default:
       return `
         <div class="pm-header-row">

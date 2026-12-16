@@ -3,44 +3,30 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hướng dẫn theo Vai trò — Dự án PM (vn.vhmt.devpm)</title>
+  <title>Sơ đồ Swimlane &amp; BPMN theo Vai trò — Dự án PM (vn.vhmt.devpm)</title>
   <link rel="stylesheet" href="../assets/theme.css">
   <style>
-    .role-filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 12px;
-    }
+    .role-filter-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
     .rf-btn {
-      height: 32px;
-      padding: 0 12px;
-      border-radius: 6px;
-      border: 1px solid var(--line);
-      background: var(--card);
-      color: var(--fg2);
-      font-size: 13px;
-      font-weight: 500;
+      height: 32px; padding: 0 12px; border-radius: 6px;
+      border: 1px solid var(--line); background: var(--card); color: var(--fg2);
+      font-size: 13px; font-weight: 500;
     }
     .rf-btn:hover { background: var(--hover); }
     .rf-btn.active { background: var(--pri); border-color: var(--pri); color: #FFFFFF; font-weight: 600; }
 
-    .role-section {
+    .role-sec {
       padding: 22px 0 8px;
       border-top: 1px solid var(--line);
       display: grid;
       gap: 14px;
       scroll-margin-top: 74px;
     }
-    .role-section.hidden { display: none; }
+    .role-sec.hidden { display: none; }
     .role-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
     }
-    .role-head h2 { margin: 0; font-size: 19px; }
+    .role-head h2 { margin: 0 0 6px; font-size: 19px; }
     .perm-row { display: flex; flex-wrap: wrap; gap: 6px; }
   </style>
 </head>
@@ -50,21 +36,21 @@
   <div class="doc-layout">
     <aside class="doc-toc">
       <h2>Vai trò dự án</h2>
-      <a href="#swimlane-master">Sơ đồ phối hợp liên phòng</a>
+      <a href="#master-swim">Swimlane liên phòng</a>
       <a href="#role-approver">1. Boss / Trưởng phòng</a>
       <a href="#role-pm">2. Quản trị dự án (PM)</a>
       <a href="#role-ba">3. Phân tích (BA)</a>
       <a href="#role-dev">4. Lập trình viên (Dev)</a>
-      <a href="#role-tester">5. Kiểm thử viên (Tester)</a>
+      <a href="#role-tester">5. Kiểm thử (Tester)</a>
       <a href="#role-devops">6. DevOps &amp; ATTT</a>
       <a href="#role-accountant">7. Kế toán / Tài chính</a>
     </aside>
 
     <main class="doc-main">
-      <div class="card">
-        <h1 style="margin:0 0 8px;font-size:26px;">Sơ đồ Phối hợp &amp; Thao tác theo từng Vai trò</h1>
+      <section class="card">
+        <h1 style="margin:0 0 6px;font-size:26px;">Sơ đồ Phối hợp &amp; Nhịp làm việc theo Vai trò</h1>
         <p class="prose" style="margin:0;">
-          Chọn vai trò của bạn để lọc nhanh đúng nhịp làm việc hằng ngày và màn hình chính cần mở.
+          Chọn đúng vai trò của bạn để lọc nhanh sơ đồ BPMN và xem phần việc nào hệ thống tự động gánh thay bạn lúc 17:30.
         </p>
         <div id="roleFilterBar" class="role-filter-bar">
           <button class="rf-btn active" data-filter="all" type="button">Tất cả vai trò</button>
@@ -76,231 +62,129 @@
           <button class="rf-btn" data-filter="role-devops" type="button">DevOps &amp; ATTT</button>
           <button class="rf-btn" data-filter="role-accountant" type="button">Kế toán</button>
         </div>
-      </div>
+      </section>
 
-      <!-- MASTER SWIMLANE -->
-      <section id="swimlane-master" style="display:grid;gap:12px;padding-top:6px;">
-        <h2 style="margin:0;font-size:18px;">Sơ đồ Phối hợp Liên vai trò (Swimlane Toàn vòng đời)</h2>
-        <div class="swimlane">
-          <div class="swim-row">
-            <div class="swim-lane-label">BA &amp; Kế toán<span class="swim-lane-sub">Phân tích &amp; Dự toán</span></div>
-            <div class="swim-cells">
-              <div class="flow-node"><div class="flow-node-title">Yêu cầu &amp; Use Case</div><p class="flow-node-desc">Tách YC từ TOR, đặc tả UC &amp; CRUD.</p></div>
-              <div class="flow-arrow" data-arrow></div>
-              <div class="flow-node"><div class="flow-node-title">Dự toán UCP / TMĐT</div><p class="flow-node-desc">Tính chi phí &amp; soạn BC KTKT / 23 hồ sơ.</p></div>
-            </div>
-          </div>
-          <div class="swim-row">
-            <div class="swim-lane-label">PM &amp; Dev<span class="swim-lane-sub">Kế hoạch &amp; Thực thi</span></div>
-            <div class="swim-cells">
-              <div class="flow-node"><div class="flow-node-title">Mở Sprint &amp; Giao việc</div><p class="flow-node-desc">Đưa UC thành Task, cân đối nguồn lực.</p></div>
-              <div class="flow-arrow" data-arrow></div>
-              <div class="flow-node"><div class="flow-node-title">Code &amp; Log giờ</div><p class="flow-node-desc">Kéo Đang làm &rarr; Xong, sửa Bug.</p></div>
-            </div>
-          </div>
-          <div class="swim-row">
-            <div class="swim-lane-label">Tester, DevOps &amp; ATTT<span class="swim-lane-sub">Chất lượng &amp; Vận hành</span></div>
-            <div class="swim-cells">
-              <div class="flow-node"><div class="flow-node-title">Test Run &amp; Retest</div><p class="flow-node-desc">Fail tạo Bug, Retest Đạt tự đóng.</p></div>
-              <div class="flow-arrow" data-arrow></div>
-              <div class="flow-node"><div class="flow-node-title">ATTT &amp; Release PROD</div><p class="flow-node-desc">Chấm 27 tiêu chí ATTT, Freeze &amp; Deploy.</p></div>
-            </div>
-          </div>
-          <div class="swim-row">
-            <div class="swim-lane-label">Trưởng phòng / Boss<span class="swim-lane-sub">17:30 Duyệt ngày</span></div>
-            <div class="swim-cells">
-              <div class="flow-node auto"><div class="flow-node-title">Plugin tự gom Task Tổng</div><p class="flow-node-desc">Tổng hợp việc làm trong ngày gửi ERP.</p></div>
-              <div class="flow-arrow" data-arrow></div>
-              <div class="flow-node ok-node"><div class="flow-node-title">Duyệt cả ngày (1 Click)</div><p class="flow-node-desc">Chốt toàn bộ Task Tổng sang Xong trên ERP.</p></div>
-            </div>
-          </div>
-        </div>
+      <section id="master-swim" style="display:grid;gap:12px;">
+        <h2 style="margin:0;font-size:19px;">Sơ đồ Swimlane Phối hợp Liên phòng Ban (Từ Yêu cầu đến Duyệt ngày 17:30)</h2>
+        <div class="diagram-shell"><div id="masterSwimHost"></div></div>
       </section>
 
       <!-- 1. APPROVER -->
-      <section id="role-approver" class="role-section" data-role="role-approver">
+      <section id="role-approver" class="role-sec" data-role="role-approver">
         <div class="role-head">
           <div>
             <h2>1. Boss / Giám đốc / Trưởng phòng</h2>
-            <div class="perm-row" style="margin-top:6px;">
-              <span class="chip pri">Màn hình chính: Tổng quan &rarr; Danh mục</span>
-              <span class="chip ok">Công việc &rarr; Duyệt ngày</span>
-            </div>
+            <div class="perm-row"><span class="chip pri">Tổng quan &rarr; Danh mục</span><span class="chip ok">Công việc &rarr; Duyệt ngày</span></div>
           </div>
           <a class="btn btn-pri" href="../guide/index.html?axis=role&scenario=role-approver">Mô phỏng Duyệt ngày</a>
         </div>
-
-        <div class="flow-board">
-          <div class="flow-row">
-            <div class="flow-node"><div class="flow-node-head"><span class="flow-step-num">1</span><span class="chip pri">Sáng</span></div><div class="flow-node-title">Soi sức khoẻ danh mục</div><p class="flow-node-desc">Lọc dự án Vàng/Đỏ, xem SPI/CPI và số Bug blocker.</p></div>
-            <div class="flow-arrow" data-arrow></div>
-            <div class="flow-node auto"><div class="flow-node-head"><span class="flow-step-num">2</span><span class="chip warn">17:30</span></div><div class="flow-node-title">Nhận Task Tổng từ nhân sự</div><p class="flow-node-desc">Mỗi nhân sự 1 dòng tổng hợp: số task tổng, mục checklist, giờ công.</p></div>
-            <div class="flow-arrow" data-arrow></div>
-            <div class="flow-gate"><strong>3. Quyết định duyệt</strong><span>Đủ minh chứng &rarr; Duyệt cả ngày</span><span>Thiếu &rarr; Trả lại + lý do</span></div>
-            <div class="flow-arrow" data-arrow></div>
-            <div class="flow-node ok-node"><div class="flow-node-head"><span class="flow-step-num">4</span><span class="chip ok">Kết quả</span></div><div class="flow-node-title">ERP tự chuyển Xong</div><p class="flow-node-desc">Toàn bộ Task Tổng trên Kanban Làm việc chuyển sang Xong.</p></div>
-          </div>
-        </div>
-
-        <div class="anatomy-wrap">
-          <div class="anatomy-mock">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-weight:600;">
-              <span>Duyệt báo cáo ngày · 16/12</span>
-              <span class="chip warn">2 chờ duyệt</span>
-            </div>
-            <div style="background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-              <div><strong>Nguyễn Văn Dev</strong><div style="font-size:12px;color:var(--mute);">[HSCV] Sửa bug &middot; 3 mục &middot; 4.5h</div></div>
-              <div style="display:flex;gap:6px;align-items:center;">
-                <span class="pin">1</span><span class="btn btn-sm">Trả lại</span>
-                <span class="pin">2</span><span class="btn btn-pri btn-sm">Duyệt cả ngày</span>
-              </div>
-            </div>
-          </div>
-          <div class="anatomy-legend">
-            <div class="anatomy-item"><span class="pin">1</span><div><strong>Trả lại:</strong> Giữ trạng thái Xem xét, ghi lý do vào bình luận task và nhắn chat nội bộ cho nhân sự.</div></div>
-            <div class="anatomy-item"><span class="pin">2</span><div><strong>Duyệt cả ngày:</strong> Chốt mọi Task Tổng trong ngày của nhân sự đó sang Xong trên ERP chỉ bằng 1 click.</div></div>
-          </div>
+        <div class="diagram-shell"><div id="bpmnApprover"></div></div>
+        <div class="explain-block">
+          <div class="explain-item"><h3>Màn hình mở hằng ngày</h3><p><strong>Công việc &rarr; Duyệt ngày</strong> (có badge đỏ đếm số nhân sự chờ duyệt).</p></div>
+          <div class="explain-item"><h3>Thao tác cốt lõi</h3><p>Kiểm tra dòng tổng hợp của từng nhân sự rồi bấm <strong>Duyệt cả ngày</strong> (1 click) hoặc <em>Trả lại</em> kèm lý do.</p></div>
+          <div class="explain-item"><h3>Hệ thống tự gánh</h3><p>Tự chuyển toàn bộ Task Tổng trên Kanban Làm việc sang <strong>Xong</strong>, hoặc gửi tin nhắn chat nội bộ nếu bị trả lại.</p></div>
         </div>
       </section>
 
       <!-- 2. PM -->
-      <section id="role-pm" class="role-section" data-role="role-pm">
+      <section id="role-pm" class="role-sec" data-role="role-pm">
         <div class="role-head">
           <div>
             <h2>2. Quản trị dự án (PM)</h2>
-            <div class="perm-row" style="margin-top:6px;">
-              <span class="chip pri">Tổng quan</span>
-              <span class="chip pri">Công việc &rarr; Sprint / Nguồn lực</span>
-              <span class="chip pri">Báo cáo &rarr; Tiến độ / Cảnh báo</span>
-            </div>
+            <div class="perm-row"><span class="chip pri">Tổng quan</span><span class="chip pri">Công việc &rarr; Sprint / Nguồn lực</span><span class="chip pri">Báo cáo</span></div>
           </div>
-          <a class="btn btn-pri" href="../guide/index.html?axis=role&scenario=role-pm">Mô phỏng vai trò PM</a>
+          <a class="btn btn-pri" href="../guide/index.html?axis=role&scenario=role-pm">Mô phỏng PM</a>
         </div>
-        <div class="flow-board">
-          <div class="flow-row">
-            <div class="flow-node"><div class="flow-node-head"><span class="flow-step-num">1</span><span class="chip pri">Khởi tạo</span></div><div class="flow-node-title">Gán thành viên &amp; Mốc</div><p class="flow-node-desc">Phân 9 vai trò từ HRM, bật quy tắc gom ERP lúc 17:30.</p></div>
-            <div class="flow-arrow" data-arrow></div>
-            <div class="flow-node"><div class="flow-node-head"><span class="flow-step-num">2</span><span class="chip pri">Hằng ngày</span></div><div class="flow-node-title">Soi Dashboard &amp; Cảnh báo</div><p class="flow-node-desc">Xử lý việc quá hạn, bug blocker và cảnh báo 07:00.</p></div>
-            <div class="flow-arrow" data-arrow></div>
-            <div class="flow-node"><div class="flow-node-head"><span class="flow-step-num">3</span><span class="chip ok">Hằng tuần</span></div><div class="flow-node-title">Sprint &amp; Nguồn lực</div><p class="flow-node-desc">Điều phối nhân sự vượt &gt;100% tải, duyệt báo cáo tuần.</p></div>
-          </div>
+        <div class="diagram-shell"><div id="bpmnPm"></div></div>
+        <div class="explain-block">
+          <div class="explain-item"><h3>Màn hình mở hằng ngày</h3><p><strong>Tổng quan</strong> (SPI/CPI, việc trễ) và <strong>Công việc &rarr; Sprint / Nguồn lực</strong>.</p></div>
+          <div class="explain-item"><h3>Thao tác cốt lõi</h3><p>Phân 9 vai trò, chốt Mốc, mở/đóng Sprint và điều chuyển task cho nhân sự vượt 100% tải.</p></div>
+          <div class="explain-item"><h3>Hệ thống tự gánh</h3><p>07:00 hằng ngày tự chụp snapshot EVM, phát hiện 7 loại cảnh báo rủi ro và nhắn thông báo sớm.</p></div>
         </div>
       </section>
 
       <!-- 3. BA -->
-      <section id="role-ba" class="role-section" data-role="role-ba">
+      <section id="role-ba" class="role-sec" data-role="role-ba">
         <div class="role-head">
           <div>
             <h2>3. Phân tích nghiệp vụ (BA)</h2>
-            <div class="perm-row" style="margin-top:6px;">
-              <span class="chip pri">Phân tích &rarr; Yêu cầu / YC &rarr; UC / Use case</span>
-              <span class="chip vio">Hồ sơ &amp; dự toán &rarr; BC KTKT / Hồ sơ</span>
-            </div>
+            <div class="perm-row"><span class="chip pri">Phân tích &rarr; Yêu cầu / Use case</span><span class="chip vio">Hồ sơ &rarr; BC KTKT</span></div>
           </div>
-          <a class="btn btn-pri" href="../guide/index.html?axis=role&scenario=role-ba">Mô phỏng vai trò BA</a>
+          <a class="btn btn-pri" href="../guide/index.html?axis=role&scenario=role-ba">Mô phỏng BA</a>
         </div>
-        <div class="flow-board">
-          <div class="flow-row">
-            <div class="flow-node auto"><div class="flow-node-head"><span class="flow-step-num">1</span><span class="chip vio">AI</span></div><div class="flow-node-title">Tách Yêu cầu từ TOR</div><p class="flow-node-desc">Dán đặc tả, AI tách thành YC-xxx kèm MoSCoW.</p></div>
-            <div class="flow-arrow" data-arrow></div>
-            <div class="flow-node"><div class="flow-node-head"><span class="flow-step-num">2</span><span class="chip pri">Truy vết</span></div><div class="flow-node-title">Phủ 100% YC &rarr; UC</div><p class="flow-node-desc">Chuyển YC thành UC, gắn vào cây Phân hệ.</p></div>
-            <div class="flow-arrow" data-arrow></div>
-            <div class="flow-node"><div class="flow-node-head"><span class="flow-step-num">3</span><span class="chip pri">9 Tab</span></div><div class="flow-node-title">Đặc tả UC &amp; CRUD</div><p class="flow-node-desc">Điền luồng, giao diện, bảng CSDL, đồ thị quan hệ.</p></div>
-            <div class="flow-arrow" data-arrow></div>
-            <div class="flow-node ok-node"><div class="flow-node-head"><span class="flow-step-num">4</span><span class="chip ok">Xuất</span></div><div class="flow-node-title">BC KTKT &amp; 23 Hồ sơ</div><p class="flow-node-desc">AI viết khối văn bản, duyệt và xuất Word/ZIP.</p></div>
-          </div>
+        <div class="diagram-shell"><div id="bpmnBa"></div></div>
+        <div class="explain-block">
+          <div class="explain-item"><h3>Màn hình mở hằng ngày</h3><p><strong>Phân tích &rarr; Yêu cầu / YC &rarr; UC / Use case</strong> và <strong>Hồ sơ &amp; dự toán &rarr; BC KTKT</strong>.</p></div>
+          <div class="explain-item"><h3>Thao tác cốt lõi</h3><p>Dùng AI tách TOR, phủ 100% YC sang Use Case, điền đặc tả 9 tab &amp; ma trận CRUD.</p></div>
+          <div class="explain-item"><h3>Hệ thống tự gánh</h3><p>Tự động tính điểm UCP từ Use Case, sinh bản thảo BC KTKT &amp; 23 hồ sơ Word từ dữ liệu thật.</p></div>
         </div>
       </section>
 
       <!-- 4. DEV -->
-      <section id="role-dev" class="role-section" data-role="role-dev">
+      <section id="role-dev" class="role-sec" data-role="role-dev">
         <div class="role-head">
           <div>
             <h2>4. Lập trình viên (Dev)</h2>
-            <div class="perm-row" style="margin-top:6px;">
-              <span class="chip pri">Công việc &rarr; Của tôi / Công việc</span>
-              <span class="chip warn">Kiểm thử &rarr; Bugs</span>
-            </div>
+            <div class="perm-row"><span class="chip pri">Công việc &rarr; Của tôi</span><span class="chip warn">Kiểm thử &rarr; Bug</span></div>
           </div>
-          <a class="btn btn-pri" href="../guide/index.html?axis=role&scenario=role-dev">Mô phỏng vai trò Dev</a>
+          <a class="btn btn-pri" href="../guide/index.html?axis=role&scenario=role-dev">Mô phỏng Dev</a>
         </div>
-        <div class="flow-board">
-          <div class="flow-row">
-            <div class="flow-node"><div class="flow-node-head"><span class="flow-step-num">1</span><span class="chip pri">Sáng</span></div><div class="flow-node-title">Kéo Đang làm</div><p class="flow-node-desc">Tự ghi <code>actual_start</code>, xem checklist &amp; đặc tả UC liên kết.</p></div>
-            <div class="flow-arrow" data-arrow></div>
-            <div class="flow-node"><div class="flow-node-head"><span class="flow-step-num">2</span><span class="chip warn">Fix Bug</span></div><div class="flow-node-title">Tạo Fix Task &amp; Sửa</div><p class="flow-node-desc">Chuyển Bug sang <em>Đã sửa</em> kèm mã commit &amp; bản build.</p></div>
-            <div class="flow-arrow" data-arrow></div>
-            <div class="flow-node auto"><div class="flow-node-head"><span class="flow-step-num">3</span><span class="chip ok">17:30</span></div><div class="flow-node-title">Không cần gõ báo cáo</div><p class="flow-node-desc">Plugin tự gom việc đã làm thành Task Tổng gửi ERP.</p></div>
-          </div>
+        <div class="diagram-shell"><div id="bpmnDev"></div></div>
+        <div class="explain-block">
+          <div class="explain-item"><h3>Màn hình mở hằng ngày</h3><p><strong>Công việc &rarr; Của tôi</strong> (hoặc bảng Kanban lọc theo tên mình).</p></div>
+          <div class="explain-item"><h3>Thao tác cốt lõi</h3><p>Kéo việc sang <em>Đang làm</em>, tick checklist, log giờ; sửa Bug kèm mã commit và bản build.</p></div>
+          <div class="explain-item"><h3>Hệ thống tự gánh</h3><p>Tự ghi <code>actual_start</code>, <code>done_at</code> và 17:30 tự gom mọi việc xong gửi ERP — không phải gõ báo cáo cuối ngày.</p></div>
         </div>
       </section>
 
       <!-- 5. TESTER -->
-      <section id="role-tester" class="role-section" data-role="role-tester">
+      <section id="role-tester" class="role-sec" data-role="role-tester">
         <div class="role-head">
           <div>
             <h2>5. Kiểm thử viên (Tester)</h2>
-            <div class="perm-row" style="margin-top:6px;">
-              <span class="chip pri">Kiểm thử &rarr; Testcase / Đợt test / Bugs</span>
-            </div>
+            <div class="perm-row"><span class="chip pri">Kiểm thử &rarr; Testcase / Đợt test / Bug</span></div>
           </div>
-          <a class="btn btn-pri" href="../guide/index.html?axis=role&scenario=role-tester">Mô phỏng vai trò Tester</a>
+          <a class="btn btn-pri" href="../guide/index.html?axis=role&scenario=role-tester">Mô phỏng Tester</a>
         </div>
-        <div class="flow-board">
-          <div class="flow-row">
-            <div class="flow-node auto"><div class="flow-node-head"><span class="flow-step-num">1</span><span class="chip vio">AI</span></div><div class="flow-node-title">Sinh Testcase từ UC</div><p class="flow-node-desc">Tạo bộ testcase chi tiết từng bước cho mỗi Use Case.</p></div>
-            <div class="flow-arrow" data-arrow></div>
-            <div class="flow-node"><div class="flow-node-head"><span class="flow-step-num">2</span><span class="chip pri">Đợt test</span></div><div class="flow-node-title">Chạy Test Run</div><p class="flow-node-desc">Chấm Pass / Fail / Blocked theo bản build &amp; môi trường.</p></div>
-            <div class="flow-arrow" data-arrow></div>
-            <div class="flow-gate"><strong>3. Kết quả Fail?</strong><span>Bấm Fail + Bug để tạo ngay BUG-xxxx đủ bước tái hiện</span></div>
-            <div class="flow-arrow" data-arrow></div>
-            <div class="flow-node ok-node"><div class="flow-node-head"><span class="flow-step-num">4</span><span class="chip ok">Retest</span></div><div class="flow-node-title">Đạt &rarr; Tự đóng Bug</div><p class="flow-node-desc">Chưa đạt tự mở lại và tăng <code>reopen_count</code>.</p></div>
-          </div>
+        <div class="diagram-shell"><div id="bpmnTester"></div></div>
+        <div class="explain-block">
+          <div class="explain-item"><h3>Màn hình mở hằng ngày</h3><p><strong>Kiểm thử &rarr; Đợt test</strong> và <strong>Bugs</strong>.</p></div>
+          <div class="explain-item"><h3>Thao tác cốt lõi</h3><p>Chấm Pass/Fail; bấm <em>Fail + Bug</em> khi có lỗi; bấm <em>Retest Đạt</em> khi Dev sửa xong.</p></div>
+          <div class="explain-item"><h3>Hệ thống tự gánh</h3><p>Tự điền Expected/Actual/Build vào Bug mới, tăng <code>reopen_count</code> nếu fail lại, và tự tick checklist ERP.</p></div>
         </div>
       </section>
 
       <!-- 6. DEVOPS & ATTT -->
-      <section id="role-devops" class="role-section" data-role="role-devops">
+      <section id="role-devops" class="role-sec" data-role="role-devops">
         <div class="role-head">
           <div>
-            <h2>6. DevOps &amp; Chuyên viên An toàn thông tin (ATTT)</h2>
-            <div class="perm-row" style="margin-top:6px;">
-              <span class="chip pri">ATTT &rarr; Đánh giá</span>
-              <span class="chip pri">Triển khai &rarr; Hạ tầng / Phát hành</span>
-            </div>
+            <h2>6. DevOps &amp; Chuyên viên ATTT</h2>
+            <div class="perm-row"><span class="chip pri">ATTT &rarr; Đánh giá</span><span class="chip pri">Triển khai &rarr; Hạ tầng / Phát hành</span></div>
           </div>
-          <a class="btn btn-pri" href="../guide/index.html?axis=role&scenario=role-devops">Mô phỏng DevOps &amp; ATTT</a>
+          <a class="btn btn-pri" href="../guide/index.html?axis=role&scenario=role-devops">Mô phỏng DevOps</a>
         </div>
-        <div class="flow-board">
-          <div class="flow-row">
-            <div class="flow-node"><div class="flow-node-head"><span class="flow-step-num">1</span><span class="chip pri">Hạ tầng</span></div><div class="flow-node-title">Máy chủ &amp; Chứng chỉ</div><p class="flow-node-desc">Chỉ lưu <code>credentials_ref</code>, theo dõi cảnh báo SSL 30 ngày.</p></div>
-            <div class="flow-arrow" data-arrow></div>
-            <div class="flow-node"><div class="flow-node-head"><span class="flow-step-num">2</span><span class="chip warn">ATTT</span></div><div class="flow-node-title">Chấm 27 tiêu chí TCVN 11930</div><p class="flow-node-desc">Mục chưa đạt bấm <em>Tạo việc</em> giao Dev/DevOps khắc phục.</p></div>
-            <div class="flow-arrow" data-arrow></div>
-            <div class="flow-node ok-node"><div class="flow-node-head"><span class="flow-step-num">3</span><span class="chip ok">Release</span></div><div class="flow-node-title">Freeze &rarr; Publish &rarr; Deploy</div><p class="flow-node-desc">Chạy checklist triển khai lên PROD và lưu nhật ký.</p></div>
-          </div>
+        <div class="diagram-shell"><div id="bpmnDevops"></div></div>
+        <div class="explain-block">
+          <div class="explain-item"><h3>Màn hình mở chính</h3><p><strong>ATTT &rarr; Đánh giá</strong> và <strong>Triển khai &rarr; Hạ tầng / Phát hành</strong>.</p></div>
+          <div class="explain-item"><h3>Thao tác cốt lõi</h3><p>Chấm 27 tiêu chí ATTT (gap bấm <em>Tạo việc</em>), đóng băng &amp; phát hành bản build lên môi trường.</p></div>
+          <div class="explain-item"><h3>Hệ thống tự gánh</h3><p>Cảnh báo SSL/Domain hết hạn trong 30 ngày, tự đóng Mốc khi Publish Release và giữ an toàn vault.</p></div>
         </div>
       </section>
 
       <!-- 7. ACCOUNTANT -->
-      <section id="role-accountant" class="role-section" data-role="role-accountant">
+      <section id="role-accountant" class="role-sec" data-role="role-accountant">
         <div class="role-head">
           <div>
             <h2>7. Kế toán / Tài chính</h2>
-            <div class="perm-row" style="margin-top:6px;">
-              <span class="chip pri">Hồ sơ &amp; dự toán &rarr; Dự toán / Tính ngược / Bàn giao</span>
-            </div>
+            <div class="perm-row"><span class="chip pri">Hồ sơ &amp; dự toán &rarr; Dự toán / Tính ngược / Bàn giao</span></div>
           </div>
-          <a class="btn btn-pri" href="../guide/index.html?axis=role&scenario=role-accountant">Mô phỏng vai trò Kế toán</a>
+          <a class="btn btn-pri" href="../guide/index.html?axis=role&scenario=role-accountant">Mô phỏng Kế toán</a>
         </div>
-        <div class="flow-board">
-          <div class="flow-row">
-            <div class="flow-node"><div class="flow-node-head"><span class="flow-step-num">1</span><span class="chip pri">Định mức</span></div><div class="flow-node-title">Tính xuôi UCP / Ngược TMĐT</div><p class="flow-node-desc">Chọn phương pháp tính phù hợp để ra chi phí phần mềm G.</p></div>
-            <div class="flow-arrow" data-arrow></div>
-            <div class="flow-node"><div class="flow-node-head"><span class="flow-step-num">2</span><span class="chip ok">Xuất</span></div><div class="flow-node-title">Xuất Excel đa sheet</div><p class="flow-node-desc">Tải bảng tổng hợp + TAW/TBF/TCF/EF + đọc số thành chữ.</p></div>
-            <div class="flow-arrow" data-arrow></div>
-            <div class="flow-node ok-node"><div class="flow-node-head"><span class="flow-step-num">3</span><span class="chip warn">Thanh toán</span></div><div class="flow-node-title">Theo dõi Đợt thanh toán</div><p class="flow-node-desc">Gắn mốc hợp đồng, tạm ứng luỹ kế và biên bản bàn giao.</p></div>
-          </div>
+        <div class="diagram-shell"><div id="bpmnAcc"></div></div>
+        <div class="explain-block">
+          <div class="explain-item"><h3>Màn hình mở chính</h3><p><strong>Hồ sơ &amp; dự toán &rarr; Tính ngược / Dự toán / Bàn giao</strong>.</p></div>
+          <div class="explain-item"><h3>Thao tác cốt lõi</h3><p>Nhập TMĐT tính ngược (hoặc lập dự toán UCP), duyệt phiên bản, theo dõi tạm ứng/thanh toán.</p></div>
+          <div class="explain-item"><h3>Hệ thống tự gánh</h3><p>Giải lặp hội tụ (&lt;1.000đ), đọc tổng tiền thành chữ tiếng Việt và xuất file Excel đa sheet.</p></div>
         </div>
       </section>
     </main>
@@ -309,11 +193,170 @@
   <div id="siteFooter" data-root=".."></div>
   <script src="../assets/icons.js"></script>
   <script src="../assets/nav.js"></script>
+  <script src="../assets/diagrams.js"></script>
   <script>
+    'use strict';
+
+    const MASTER_SWIM = {
+      width: 920,
+      lanes: [
+        { id: 'ba', title: 'BA & Kế toán', sub: 'Phân tích & Dự toán', color: 'violet', h: 96 },
+        { id: 'pm', title: 'PM', sub: 'Điều phối', color: 'blue', h: 96 },
+        { id: 'dev', title: 'Dev', sub: 'Lập trình', color: 'cyan', h: 96 },
+        { id: 'qa', title: 'Tester & Ops', sub: 'QA, ATTT & Release', color: 'amber', h: 96 },
+        { id: 'mgr', title: 'Trưởng phòng', sub: '17:30 ERP', color: 'emerald', h: 96 }
+      ],
+      nodes: [
+        { id: 's', lane: 'ba', kind: 'start', x: 162, label: 'TOR' },
+        { id: 'b1', lane: 'ba', kind: 'task', x: 284, w: 132, label: 'Tách YC & UC', color: 'violet' },
+        { id: 'b2', lane: 'ba', kind: 'task', x: 454, w: 132, label: 'UCP & BC KTKT', color: 'violet' },
+        { id: 'p1', lane: 'pm', kind: 'task', x: 284, w: 132, label: 'Mở Sprint & Giao' },
+        { id: 'd1', lane: 'dev', kind: 'task', x: 454, w: 132, label: 'Code & Sửa Bug', color: 'cyan' },
+        { id: 'q1', lane: 'qa', kind: 'task', x: 626, w: 136, label: 'Test & ATTT 27', color: 'amber' },
+        { id: 'q2', lane: 'qa', kind: 'task', x: 794, w: 120, label: 'Publish PROD', color: 'amber' },
+        { id: 'tm', lane: 'mgr', kind: 'timer', x: 454, label: '17:30', color: 'amber' },
+        { id: 'm1', lane: 'mgr', kind: 'task', x: 626, w: 136, label: 'Duyệt cả ngày', sub: 'ERP -> Xong', color: 'emerald' },
+        { id: 'e', lane: 'mgr', kind: 'end', x: 794, label: 'Hoàn tất' }
+      ],
+      edges: [
+        { from: 's', to: 'b1', color: 'violet' },
+        { from: 'b1', to: 'b2', color: 'violet' },
+        { from: 'b1', to: 'p1', color: 'blue' },
+        { from: 'p1', to: 'd1', color: 'cyan' },
+        { from: 'd1', to: 'q1', color: 'amber' },
+        { from: 'q1', to: 'q2', color: 'amber' },
+        { from: 'd1', to: 'tm', kind: 'msg', color: 'amber' },
+        { from: 'tm', to: 'm1', color: 'emerald' },
+        { from: 'm1', to: 'e', color: 'emerald' }
+      ],
+      legend: true
+    };
+
+    const ROLE_FLOWS = {
+      bpmnApprover: {
+        width: 860, hideLaneHeader: true,
+        lanes: [{ id: 'r', color: 'emerald', h: 112 }],
+        nodes: [
+          { id: 's', lane: 'r', kind: 'timer', x: 60, label: '17:30', color: 'amber' },
+          { id: 'n1', lane: 'r', kind: 'task', x: 200, w: 146, label: 'Mở Duyệt ngày', color: 'emerald' },
+          { id: 'gw', lane: 'r', kind: 'gateway_xor', x: 356, label: 'Đủ việc?', color: 'amber' },
+          { id: 'n2', lane: 'r', kind: 'task', x: 526, w: 140, dy: -24, label: 'Duyệt cả ngày', sub: '1 Click -> ERP Xong', color: 'emerald' },
+          { id: 'n3', lane: 'r', kind: 'task', x: 526, w: 140, dy: 28, label: 'Trả lại + Lý do', sub: 'Nhắn chat nội bộ', color: 'rose' },
+          { id: 'e', lane: 'r', kind: 'end', x: 720, label: 'Xong' }
+        ],
+        edges: [
+          { from: 's', to: 'n1', color: 'emerald' },
+          { from: 'n1', to: 'gw', color: 'emerald' },
+          { from: 'gw', to: 'n2', fromSide: 'top', toSide: 'left', color: 'emerald', label: 'Đạt' },
+          { from: 'gw', to: 'n3', fromSide: 'bottom', toSide: 'left', color: 'rose', label: 'Thiếu' },
+          { from: 'n2', to: 'e', fromSide: 'right', toSide: 'left', color: 'emerald' }
+        ]
+      },
+      bpmnPm: {
+        width: 860, hideLaneHeader: true,
+        lanes: [{ id: 'r', color: 'blue', h: 100 }],
+        nodes: [
+          { id: 's', lane: 'r', kind: 'start', x: 60, label: 'Đầu tuần' },
+          { id: 'n1', lane: 'r', kind: 'task', x: 200, w: 140, label: 'Soi EVM & Cảnh báo' },
+          { id: 'n2', lane: 'r', kind: 'task', x: 386, w: 140, label: 'Cân đối Nguồn lực' },
+          { id: 'n3', lane: 'r', kind: 'task', x: 572, w: 140, label: 'Mở / Đóng Sprint' },
+          { id: 'e', lane: 'r', kind: 'end', x: 720, label: 'Đúng hạn' }
+        ],
+        edges: [
+          { from: 's', to: 'n1', color: 'blue' }, { from: 'n1', to: 'n2', color: 'blue' },
+          { from: 'n2', to: 'n3', color: 'blue' }, { from: 'n3', to: 'e', color: 'emerald' }
+        ]
+      },
+      bpmnBa: {
+        width: 860, hideLaneHeader: true,
+        lanes: [{ id: 'r', color: 'violet', h: 100 }],
+        nodes: [
+          { id: 's', lane: 'r', kind: 'start', x: 60, label: 'TOR' },
+          { id: 'n1', lane: 'r', kind: 'service', x: 200, w: 136, label: 'AI tách Yêu cầu', color: 'violet' },
+          { id: 'n2', lane: 'r', kind: 'task', x: 382, w: 136, label: 'Phủ YC -> UC', color: 'violet' },
+          { id: 'n3', lane: 'r', kind: 'task', x: 564, w: 136, label: 'Đặc tả 9 Tab & CRUD', color: 'violet' },
+          { id: 'n4', lane: 'r', kind: 'service', x: 746, w: 136, label: 'BC KTKT & 23 Hồ sơ', color: 'violet' }
+        ],
+        edges: [
+          { from: 's', to: 'n1', color: 'violet' }, { from: 'n1', to: 'n2', color: 'violet' },
+          { from: 'n2', to: 'n3', color: 'violet' }, { from: 'n3', to: 'n4', color: 'violet' }
+        ]
+      },
+      bpmnDev: {
+        width: 860, hideLaneHeader: true,
+        lanes: [{ id: 'r', color: 'cyan', h: 100 }],
+        nodes: [
+          { id: 's', lane: 'r', kind: 'start', x: 60, label: 'Nhận việc' },
+          { id: 'n1', lane: 'r', kind: 'task', x: 200, w: 136, label: 'Kéo Đang làm', color: 'cyan' },
+          { id: 'n2', lane: 'r', kind: 'task', x: 382, w: 136, label: 'Log giờ & Fix Bug', color: 'cyan' },
+          { id: 'n3', lane: 'r', kind: 'task', x: 564, w: 136, label: 'Kéo Xong', color: 'emerald' },
+          { id: 'n4', lane: 'r', kind: 'service', x: 750, w: 146, label: '17:30 Tự gửi ERP', color: 'violet' }
+        ],
+        edges: [
+          { from: 's', to: 'n1', color: 'cyan' }, { from: 'n1', to: 'n2', color: 'cyan' },
+          { from: 'n2', to: 'n3', color: 'emerald' }, { from: 'n3', to: 'n4', kind: 'msg', color: 'violet' }
+        ]
+      },
+      bpmnTester: {
+        width: 860, hideLaneHeader: true,
+        lanes: [{ id: 'r', color: 'amber', h: 100 }],
+        nodes: [
+          { id: 's', lane: 'r', kind: 'start', x: 60, label: 'Build mới' },
+          { id: 'n1', lane: 'r', kind: 'service', x: 200, w: 136, label: 'AI sinh Testcase', color: 'violet' },
+          { id: 'n2', lane: 'r', kind: 'task', x: 382, w: 136, label: 'Chạy Đợt test', color: 'amber' },
+          { id: 'n3', lane: 'r', kind: 'task', x: 564, w: 136, label: 'Fail -> Tạo Bug', color: 'rose' },
+          { id: 'n4', lane: 'r', kind: 'task', x: 746, w: 136, label: 'Retest -> Đóng', color: 'emerald' }
+        ],
+        edges: [
+          { from: 's', to: 'n1', color: 'violet' }, { from: 'n1', to: 'n2', color: 'amber' },
+          { from: 'n2', to: 'n3', color: 'rose' }, { from: 'n3', to: 'n4', color: 'emerald' }
+        ]
+      },
+      bpmnDevops: {
+        width: 860, hideLaneHeader: true,
+        lanes: [{ id: 'r', color: 'amber', h: 100 }],
+        nodes: [
+          { id: 's', lane: 'r', kind: 'start', x: 60, label: 'Hạ tầng' },
+          { id: 'n1', lane: 'r', kind: 'task', x: 200, w: 142, label: 'Máy chủ & SSL 30d', color: 'blue' },
+          { id: 'n2', lane: 'r', kind: 'task', x: 390, w: 142, label: 'ATTT 27 tiêu chí', color: 'amber' },
+          { id: 'n3', lane: 'r', kind: 'task', x: 580, w: 142, label: 'Freeze & Publish', color: 'emerald' },
+          { id: 'e', lane: 'r', kind: 'end', x: 730, label: 'PROD' }
+        ],
+        edges: [
+          { from: 's', to: 'n1', color: 'blue' }, { from: 'n1', to: 'n2', color: 'amber' },
+          { from: 'n2', to: 'n3', color: 'emerald' }, { from: 'n3', to: 'e', color: 'emerald' }
+        ]
+      },
+      bpmnAcc: {
+        width: 860, hideLaneHeader: true,
+        lanes: [{ id: 'r', color: 'emerald', h: 100 }],
+        nodes: [
+          { id: 's', lane: 'r', kind: 'start', x: 60, label: 'Ngân sách' },
+          { id: 'n1', lane: 'r', kind: 'task', x: 210, w: 150, label: 'Tính ngược TMĐT / UCP', color: 'blue' },
+          { id: 'n2', lane: 'r', kind: 'task', x: 420, w: 150, label: 'Xuất Excel đa sheet', color: 'emerald' },
+          { id: 'n3', lane: 'r', kind: 'task', x: 630, w: 150, label: 'Thanh toán & Bàn giao', color: 'amber' },
+          { id: 'e', lane: 'r', kind: 'end', x: 780, label: 'Quyết toán' }
+        ],
+        edges: [
+          { from: 's', to: 'n1', color: 'blue' }, { from: 'n1', to: 'n2', color: 'emerald' },
+          { from: 'n2', to: 'n3', color: 'amber' }, { from: 'n3', to: 'e', color: 'emerald' }
+        ]
+      }
+    };
+
+    function drawRoleDiagrams() {
+      window.VHMT_DIAGRAMS.renderBpmn(document.getElementById('masterSwimHost'), MASTER_SWIM);
+      Object.keys(ROLE_FLOWS).forEach((id) => {
+        window.VHMT_DIAGRAMS.renderBpmn(document.getElementById(id), ROLE_FLOWS[id]);
+      });
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
-      document.querySelectorAll('[data-arrow]').forEach((el) => { el.innerHTML = window.vhmtIcon('arrowr', 20); });
+      drawRoleDiagrams();
+      window.addEventListener('devpm-theme-change', drawRoleDiagrams);
+
       const btns = document.querySelectorAll('.rf-btn');
-      const sections = document.querySelectorAll('.role-section');
+      const sections = document.querySelectorAll('.role-sec');
       btns.forEach((b) => {
         b.addEventListener('click', () => {
           const f = b.dataset.filter;

@@ -162,12 +162,13 @@ body.guide-body {
 .pm-hdr {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   min-height: 44px;
   padding: 4px 12px;
   background: var(--card);
   border-bottom: 1px solid var(--line);
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  overflow: hidden;
 }
 .pm-prj-switch {
   display: inline-flex;

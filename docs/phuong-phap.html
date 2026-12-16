@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hướng dẫn theo Phương pháp Quản lý — Dự án PM (vn.vhmt.devpm)</title>
+  <title>Sơ đồ BPMN theo Phương pháp Quản lý — Dự án PM (vn.vhmt.devpm)</title>
   <link rel="stylesheet" href="../assets/theme.css">
   <style>
-    .method-card {
-      padding: 22px 0 8px;
+    .method-sec {
+      padding: 24px 0 8px;
       border-top: 1px solid var(--line);
       display: grid;
       gap: 14px;
@@ -20,16 +20,17 @@
       gap: 12px;
       flex-wrap: wrap;
     }
-    .method-head h2 { margin: 0; font-size: 20px; }
-    .scope-strip {
+    .method-head h2 { margin: 0 0 4px; font-size: 20px; }
+    .method-head p { margin: 0; color: var(--mute); font-size: 13.5px; }
+    .scope-bar {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
       align-items: center;
-      padding: 10px 12px;
-      background: var(--soft);
+      padding: 10px 14px;
+      background: var(--card);
       border: 1px solid var(--line);
-      border-radius: 8px;
+      border-radius: 10px;
       font-size: 13px;
     }
   </style>
@@ -39,231 +40,98 @@
 
   <div class="doc-layout">
     <aside class="doc-toc">
-      <h2>4 Phương pháp</h2>
-      <a href="#scrum">1. Scrum / Agile</a>
-      <a href="#waterfall">2. Waterfall / Đầu tư công</a>
-      <a href="#hybrid">3. Hybrid (Mốc + Sprint)</a>
-      <a href="#kanban">4. Kanban / Phái sinh</a>
+      <h2>Mục lục sơ đồ</h2>
+      <a href="#mindmap-pick">Cây chọn phương pháp</a>
+      <a href="#scrum">1. BPMN Scrum / Agile</a>
+      <a href="#waterfall">2. BPMN Đầu tư công</a>
+      <a href="#hybrid">3. BPMN Hybrid</a>
+      <a href="#kanban">4. BPMN Kanban / Phái sinh</a>
     </aside>
 
     <main class="doc-main">
-      <div class="card">
-        <h1 style="margin:0 0 8px;font-size:26px;">Sơ đồ Vận hành theo Phương pháp Quản lý</h1>
-        <p class="prose" style="margin:0;">
-          Mỗi dự án có một nhịp độ khác nhau. Thay vì ép mọi người dùng đủ cả 40 màn hình, hãy chọn đúng mô hình bên dưới để xem
-          <strong>luồng sơ đồ chuẩn</strong> và <strong>nhóm màn hình cốt lõi</strong> cần dùng.
-        </p>
-      </div>
+      <section id="mindmap-pick" style="display:grid;gap:14px;">
+        <div>
+          <h1 style="margin:0 0 6px;font-size:26px;">Quy trình BPMN theo 4 Phương pháp Quản lý</h1>
+          <p class="prose" style="margin:0;">
+            Chọn đúng mô hình ở sơ đồ Mindmap dưới đây để biết quy trình chuẩn và bỏ qua các màn hình không cần thiết cho đội của bạn.
+          </p>
+        </div>
+        <div class="diagram-shell">
+          <div id="methodMindmap"></div>
+        </div>
+      </section>
 
       <!-- 1. SCRUM -->
-      <section id="scrum" class="method-card">
+      <section id="scrum" class="method-sec">
         <div class="method-head">
           <div>
             <h2>1. Scrum / Agile (Startup &amp; Sản phẩm lặp 1–2 tuần)</h2>
-            <span style="color:var(--mute);font-size:13.5px;">Phù hợp sản phẩm mới, yêu cầu thay đổi liên tục theo từng vòng lặp.</span>
+            <p>Tập trung vào Backlog, Sprint theo Capacity, Kanban độc lập và kiểm thử nhanh.</p>
           </div>
           <a class="btn btn-pri" href="../guide/index.html?axis=method&scenario=method-scrum">Chạy mô phỏng Scrum</a>
         </div>
-
-        <div class="flow-board">
-          <div class="flow-caption">
-            <span>Sơ đồ vòng lặp Sprint khép kín</span>
-            <span class="chip ok">Chu kỳ 1–2 tuần</span>
-          </div>
-          <div class="flow-row">
-            <div class="flow-node">
-              <div class="flow-node-head"><span class="flow-step-num">1</span><span class="chip pri">BA / PM</span></div>
-              <div class="flow-node-title">Yêu cầu &rarr; Backlog</div>
-              <div class="flow-node-path">Phân tích &rarr; YC &rarr; UC</div>
-              <p class="flow-node-desc">Tách Use Case rồi bấm <em>Tách công việc</em> đẩy thẳng vào Backlog.</p>
-            </div>
-            <div class="flow-arrow" data-arrow></div>
-            <div class="flow-node">
-              <div class="flow-node-head"><span class="flow-step-num">2</span><span class="chip pri">PM</span></div>
-              <div class="flow-node-title">Lập &amp; Mở Sprint</div>
-              <div class="flow-node-path">Công việc &rarr; Sprint</div>
-              <p class="flow-node-desc">Kéo việc vào Sprint vừa mức Capacity (giờ), bấm <em>Bắt đầu Sprint</em>.</p>
-            </div>
-            <div class="flow-arrow" data-arrow></div>
-            <div class="flow-node">
-              <div class="flow-node-head"><span class="flow-step-num">3</span><span class="chip ok">Dev</span></div>
-              <div class="flow-node-title">Kanban &amp; Log giờ</div>
-              <div class="flow-node-path">Công việc &rarr; Của tôi</div>
-              <p class="flow-node-desc">Kéo <em>Đang làm</em> (tự ghi <code>actual_start</code>), hoàn thành checklist, log giờ.</p>
-            </div>
-            <div class="flow-arrow" data-arrow></div>
-            <div class="flow-gate">
-              <strong>4. Kiểm thử Đợt test</strong>
-              <span>Pass &rarr; Đóng việc</span>
-              <span>Fail &rarr; Sinh Bug + Fix Task</span>
-            </div>
-            <div class="flow-arrow" data-arrow></div>
-            <div class="flow-node ok-node">
-              <div class="flow-node-head"><span class="flow-step-num">5</span><span class="chip ok">DevOps / PM</span></div>
-              <div class="flow-node-title">Đóng Sprint &amp; Release</div>
-              <div class="flow-node-path">Triển khai &rarr; Phát hành</div>
-              <p class="flow-node-desc">Việc chưa xong tự về Sprint sau; Freeze &rarr; Publish bản build.</p>
-            </div>
-            <div class="flow-arrow" data-arrow></div>
-            <div class="flow-node auto">
-              <div class="flow-node-head"><span class="flow-step-num">A</span><span class="chip pri">Tự động 17:30</span></div>
-              <div class="flow-node-title">Task Tổng ERP</div>
-              <div class="flow-node-path">Công việc &rarr; Duyệt ngày</div>
-              <p class="flow-node-desc">Tự gom việc đã làm gửi Kanban chung để Trưởng phòng duyệt 1 chạm.</p>
-            </div>
-          </div>
+        <div class="diagram-shell"><div id="bpmnScrum"></div></div>
+        <div class="explain-block">
+          <div class="explain-item"><h3>1. Chuẩn bị &amp; Mở Sprint</h3><p>BA tách Use Case đẩy vào Backlog. PM chọn việc vừa mức Capacity (giờ) rồi bấm <strong>Bắt đầu Sprint</strong>.</p></div>
+          <div class="explain-item"><h3>2. Vòng lặp Dev &amp; Test</h3><p>Dev kéo thẻ <em>Đang làm</em> (tự ghi <code>actual_start</code>). Nếu Đợt test Fail, Tester tạo ngay Bug để Dev sửa và Retest.</p></div>
+          <div class="explain-item"><h3>3. Đóng Sprint &amp; 17:30 ERP</h3><p>Việc chưa xong tự chuyển về Sprint sau khi đóng. Cuối ngày plugin tự gom việc đã làm gửi Kanban ERP.</p></div>
         </div>
-
-        <div class="scope-strip">
-          <strong>Màn hình dùng chính:</strong>
+        <div class="scope-bar">
+          <strong>Màn hình cốt lõi:</strong>
           <span class="chip pri">Yêu cầu &amp; Use case</span>
           <span class="chip pri">Backlog &amp; Sprint</span>
-          <span class="chip pri">Công việc (Kanban)</span>
+          <span class="chip pri">Công việc</span>
           <span class="chip pri">Đợt test &amp; Bug</span>
           <span class="chip pri">Phát hành</span>
-          <span class="chip">Có thể ẩn Dự toán UCP / BC KTKT nếu không cần</span>
         </div>
       </section>
 
       <!-- 2. WATERFALL -->
-      <section id="waterfall" class="method-card">
+      <section id="waterfall" class="method-sec">
         <div class="method-head">
           <div>
             <h2>2. Waterfall / Đầu tư công &amp; Dự án Nhà nước</h2>
-            <span style="color:var(--mute);font-size:13.5px;">Phù hợp dự án ngân sách, hợp đồng trọn gói cần đủ dự toán, ATTT và 23 hồ sơ nghiệm thu.</span>
+            <p>Quy trình tuần tự chặt chẽ từ TOR, Dự toán TMĐT, ATTT Cấp 3 đến 23 Hồ sơ nghiệm thu.</p>
           </div>
           <a class="btn btn-pri" href="../guide/index.html?axis=method&scenario=method-waterfall">Chạy mô phỏng Waterfall</a>
         </div>
-
-        <div class="flow-board">
-          <div class="flow-caption">
-            <span>Sơ đồ 6 cổng giai đoạn tuần tự (Gate Pipeline)</span>
-            <span class="chip warn">Tuân thủ hồ sơ &amp; pháp lý</span>
-          </div>
-          <div class="flow-row">
-            <div class="flow-node">
-              <div class="flow-node-head"><span class="flow-step-num">1</span><span class="chip pri">PM / Kế toán</span></div>
-              <div class="flow-node-title">Tổ chức &amp; TMĐT</div>
-              <div class="flow-node-path">Triển khai &rarr; Bên liên quan</div>
-              <p class="flow-node-desc">Khai báo Chủ đầu tư, Tổ nghiệm thu, Mốc hợp đồng và TMĐT.</p>
-            </div>
-            <div class="flow-arrow" data-arrow></div>
-            <div class="flow-node auto">
-              <div class="flow-node-head"><span class="flow-step-num">2</span><span class="chip vio">BA + AI</span></div>
-              <div class="flow-node-title">TOR &rarr; YC, UC, NFR</div>
-              <div class="flow-node-path">Phân tích &rarr; Yêu cầu</div>
-              <p class="flow-node-desc">AI tách TOR, nạp 13 nhóm NFR, đặc tả UC 9 tab, khoá Baseline.</p>
-            </div>
-            <div class="flow-arrow" data-arrow></div>
-            <div class="flow-node">
-              <div class="flow-node-head"><span class="flow-step-num">3</span><span class="chip warn">Kế toán / BA</span></div>
-              <div class="flow-node-title">Tính ngược TMĐT &amp; KTKT</div>
-              <div class="flow-node-path">Hồ sơ &amp; dự toán &rarr; Tính ngược</div>
-              <p class="flow-node-desc">Giải lặp TMĐT ra G/AUCP, xuất Excel và AI soạn BC KTKT (.docx).</p>
-            </div>
-            <div class="flow-arrow" data-arrow></div>
-            <div class="flow-node">
-              <div class="flow-node-head"><span class="flow-step-num">4</span><span class="chip bad">Dev / Tester / ATTT</span></div>
-              <div class="flow-node-title">Thi công, UAT &amp; ATTT</div>
-              <div class="flow-node-path">ATTT &rarr; Đánh giá</div>
-              <p class="flow-node-desc">Chạy Gantt, UAT/OAT và chấm 27 tiêu chí ATTT TCVN 11930.</p>
-            </div>
-            <div class="flow-arrow" data-arrow></div>
-            <div class="flow-node ok-node">
-              <div class="flow-node-head"><span class="flow-step-num">5</span><span class="chip ok">BA / Kế toán</span></div>
-              <div class="flow-node-title">23 Hồ sơ &amp; Thanh toán</div>
-              <div class="flow-node-path">Hồ sơ &amp; dự toán &rarr; Hồ sơ</div>
-              <p class="flow-node-desc">Sinh bộ 23 hồ sơ nghiệm thu, xuất ZIP, bàn giao và thanh toán.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="scope-strip">
-          <strong>Điểm mạnh nhất cho Đầu tư công:</strong>
-          <span class="chip ok">Tính ngược TMĐT hội tụ</span>
-          <span class="chip ok">27 tiêu chí ATTT Cấp độ 3</span>
-          <span class="chip ok">23 Mẫu hồ sơ nghiệm thu (.docx/.zip)</span>
-          <span class="chip ok">13 nhóm NFR xác nhận theo bên</span>
+        <div class="diagram-shell"><div id="bpmnWaterfall"></div></div>
+        <div class="explain-block">
+          <div class="explain-item"><h3>1. Khởi tạo &amp; Chốt Baseline</h3><p>Khai báo Chủ đầu tư, Tổ nghiệm thu, TMĐT. BA dùng AI tách TOR, nạp 13 nhóm NFR và khoá Baseline.</p></div>
+          <div class="explain-item"><h3>2. Dự toán Song song &amp; BC KTKT</h3><p>Kế toán chạy <strong>Tính ngược TMĐT</strong> (hoặc UCP xuôi) đồng thời AI soạn BC KTKT lấy số liệu thật từ dự toán.</p></div>
+          <div class="explain-item"><h3>3. ATTT 27 tiêu chí &amp; 23 Hồ sơ</h3><p>Chấm ATTT TCVN 11930 (mục chưa đạt tạo ngay Task khắc phục), rồi xuất trọn bộ 23 hồ sơ nghiệm thu (.zip).</p></div>
         </div>
       </section>
 
       <!-- 3. HYBRID -->
-      <section id="hybrid" class="method-card">
+      <section id="hybrid" class="method-sec">
         <div class="method-head">
           <div>
             <h2>3. Hybrid (Mốc Hợp đồng bên ngoài + Sprint 2 tuần bên trong)</h2>
-            <span style="color:var(--mute);font-size:13.5px;">Phù hợp dự án gia công, tích hợp có ngày bàn giao cứng nhưng đội kỹ thuật chạy Agile.</span>
+            <p>Hai làn chạy song song: Quản trị giữ Mốc hợp đồng &amp; CR, Kỹ thuật giữ nhịp Sprint.</p>
           </div>
           <a class="btn btn-pri" href="../guide/index.html?axis=method&scenario=method-hybrid">Chạy mô phỏng Hybrid</a>
         </div>
-
-        <div class="swimlane">
-          <div class="swim-row">
-            <div class="swim-lane-label">Làn Quản trị &amp; Hợp đồng<span class="swim-lane-sub">PM / Lãnh đạo / BA</span></div>
-            <div class="swim-cells">
-              <div class="flow-node"><div class="flow-node-title">Chốt Mốc bàn giao</div><p class="flow-node-desc">Tạo mốc Phase / Delivery / Payment trên Tổng quan.</p></div>
-              <div class="flow-arrow" data-arrow></div>
-              <div class="flow-node"><div class="flow-node-title">Quản lý CR &amp; Phiên bản UC</div><p class="flow-node-desc">Mọi thay đổi tạo CR đánh giá chi phí/ngày, nâng bản UC v1.1.</p></div>
-              <div class="flow-arrow" data-arrow></div>
-              <div class="flow-node ok-node"><div class="flow-node-title">Theo dõi EVM (SPI / CPI)</div><p class="flow-node-desc">Báo cáo tiến độ giữ đúng cam kết ngày bàn giao hợp đồng.</p></div>
-            </div>
-          </div>
-          <div class="swim-row">
-            <div class="swim-lane-label">Làn Thực thi Kỹ thuật<span class="swim-lane-sub">Dev / Tester / DevOps</span></div>
-            <div class="swim-cells">
-              <div class="flow-node"><div class="flow-node-title">Gắn Task vào Mốc</div><p class="flow-node-desc">Task dự án liên kết trực tiếp <code>milestone_id</code>.</p></div>
-              <div class="flow-arrow" data-arrow></div>
-              <div class="flow-node"><div class="flow-node-title">Chạy Sprint 2 tuần</div><p class="flow-node-desc">Thực thi Kanban, Test Run và sửa Bug theo nhịp Sprint.</p></div>
-              <div class="flow-arrow" data-arrow></div>
-              <div class="flow-node auto"><div class="flow-node-title">Publish Release = Done Mốc</div><p class="flow-node-desc">Phát hành bản build tự động đánh dấu hoàn thành Mốc liên kết.</p></div>
-            </div>
-          </div>
+        <div class="diagram-shell"><div id="bpmnHybrid"></div></div>
+        <div class="explain-block">
+          <div class="explain-item"><h3>Làn Hợp đồng &amp; Mốc</h3><p>PM tạo các Mốc bàn giao/thanh toán. Mọi thay đổi phạm vi đi qua Yêu cầu CR và nâng phiên bản Use Case.</p></div>
+          <div class="explain-item"><h3>Làn Sprint Kỹ thuật</h3><p>Dev/Tester chạy Sprint 2 tuần như Scrum; mỗi task gắn ngược về Mốc. Khi Publish Release, Mốc tự chuyển Xong.</p></div>
         </div>
       </section>
 
-      <!-- 4. KANBAN & DERIVATIVE -->
-      <section id="kanban" class="method-card">
+      <!-- 4. KANBAN -->
+      <section id="kanban" class="method-sec">
         <div class="method-head">
           <div>
             <h2>4. Kanban / Dự án Phái sinh &amp; Bảo trì</h2>
-            <span style="color:var(--mute);font-size:13.5px;">Triển khai cho khách hàng mới từ sản phẩm lõi hoặc vận hành bảo trì liên tục không cần Sprint.</span>
+            <p>Kế thừa sản phẩm gốc qua Tham chiếu hoặc Fork, vận hành luồng Kanban liên tục.</p>
           </div>
           <a class="btn btn-pri" href="../guide/index.html?axis=method&scenario=method-kanban">Chạy mô phỏng Kanban</a>
         </div>
-
-        <div class="flow-board">
-          <div class="flow-caption">
-            <span>Sơ đồ Rẽ nhánh Dự án Phái sinh &amp; Luồng Kanban liên tục</span>
-            <span class="chip vio">Kế thừa không làm lại từ đầu</span>
-          </div>
-          <div class="flow-row" style="align-items:center;">
-            <div class="flow-node">
-              <div class="flow-node-head"><span class="flow-step-num">1</span><span class="chip pri">Dự án Gốc</span></div>
-              <div class="flow-node-title">Sản phẩm lõi (HSCV)</div>
-              <div class="flow-node-path">Tổng quan &rarr; Danh mục</div>
-              <p class="flow-node-desc">Đã có sẵn cây Phân hệ, Use Case, CSDL và ma trận CRUD.</p>
-            </div>
-            <div class="flow-arrow" data-arrow></div>
-            <div class="flow-gate">
-              <strong>2. Chọn chế độ tách</strong>
-              <span><strong>Tham chiếu:</strong> Xem chỉ đọc dữ liệu cha</span>
-              <span><strong>Fork:</strong> Nhân bản để sửa riêng</span>
-            </div>
-            <div class="flow-arrow" data-arrow></div>
-            <div class="flow-node">
-              <div class="flow-node-head"><span class="flow-step-num">3</span><span class="chip ok">Đội Bảo trì</span></div>
-              <div class="flow-node-title">Luồng Kanban liên tục</div>
-              <div class="flow-node-path">Công việc &rarr; Công việc</div>
-              <p class="flow-node-desc">Bỏ qua Sprint; xử lý thẳng yêu cầu &amp; sự cố qua các cột.</p>
-            </div>
-            <div class="flow-arrow" data-arrow></div>
-            <div class="flow-node ok-node">
-              <div class="flow-node-head"><span class="flow-step-num">4</span><span class="chip warn">DevOps</span></div>
-              <div class="flow-node-title">Vá lỗi &amp; Cảnh báo SSL</div>
-              <div class="flow-node-path">Triển khai &rarr; Hạ tầng</div>
-              <p class="flow-node-desc">Theo dõi hạn chứng chỉ SSL/Domain và phát hành bản vá nhanh.</p>
-            </div>
-          </div>
+        <div class="diagram-shell"><div id="bpmnKanban"></div></div>
+        <div class="explain-block">
+          <div class="explain-item"><h3>Tham chiếu vs Fork</h3><p>Chọn <strong>Tham chiếu</strong> để xem chỉ đọc cấu trúc cha; chọn <strong>Fork</strong> để sao chép Phân hệ/UC/CSDL ra nhánh riêng.</p></div>
+          <div class="explain-item"><h3>Kanban &amp; Hạ tầng</h3><p>Không cần mở Sprint. Xử lý yêu cầu bảo trì liên tục, theo dõi cảnh báo chứng chỉ SSL 30 ngày và phát hành bản vá.</p></div>
         </div>
       </section>
     </main>
@@ -272,11 +140,170 @@
   <div id="siteFooter" data-root=".."></div>
   <script src="../assets/icons.js"></script>
   <script src="../assets/nav.js"></script>
+  <script src="../assets/diagrams.js"></script>
   <script>
+    'use strict';
+
+    const PICK_MM = {
+      title: 'Cây chọn phương pháp quản lý',
+      root: 'Chọn Phương pháp',
+      sub: 'Theo tính chất dự án',
+      leafWidth: 235,
+      branches: [
+        { label: '1. Scrum / Agile', color: 'emerald', href: '#scrum', children: [
+          { label: 'Startup · Sản phẩm lặp 1-2 tuần', href: '#scrum' },
+          { label: 'Dùng Backlog, Sprint, Release', href: '#scrum' }
+        ]},
+        { label: '2. Waterfall / Đầu tư công', color: 'amber', href: '#waterfall', children: [
+          { label: 'Ngân sách Nhà nước · Hồ sơ chặt', href: '#waterfall' },
+          { label: 'Tính ngược TMĐT · ATTT · 23 Hồ sơ', href: '#waterfall' }
+        ]},
+        { label: '3. Hybrid', color: 'blue', href: '#hybrid', children: [
+          { label: 'Mốc hợp đồng cứng + Sprint 2 tuần', href: '#hybrid' },
+          { label: 'Kiểm soát CR & EVM (SPI/CPI)', href: '#hybrid' }
+        ]},
+        { label: '4. Kanban / Phái sinh', color: 'violet', href: '#kanban', children: [
+          { label: 'Kế thừa Fork / Tham chiếu từ cha', href: '#kanban' },
+          { label: 'Bảo trì liên tục · Không cần Sprint', href: '#kanban' }
+        ]}
+      ]
+    };
+
+    const BPMN_SCRUM = {
+      width: 920,
+      lanes: [
+        { id: 'pm', title: 'BA / PM', sub: 'Chuẩn bị & Sprint', color: 'blue', h: 112 },
+        { id: 'dev', title: 'Dev & Tester', sub: 'Thực thi & QA', color: 'emerald', h: 130 },
+        { id: 'auto', title: 'Hệ thống', sub: 'Release & 17:30', color: 'violet', h: 104 }
+      ],
+      nodes: [
+        { id: 's', lane: 'pm', kind: 'start', x: 162, label: 'Yêu cầu' },
+        { id: 'a1', lane: 'pm', kind: 'task', x: 280, w: 128, label: 'Tách UC & Task' },
+        { id: 'a2', lane: 'pm', kind: 'task', x: 446, w: 128, label: 'Mở Sprint', sub: 'Theo Capacity' },
+        { id: 'd1', lane: 'dev', kind: 'task', x: 446, w: 128, dy: -22, label: 'Kéo Đang làm', sub: 'Log giờ công', color: 'emerald' },
+        { id: 'd2', lane: 'dev', kind: 'task', x: 616, w: 124, dy: -22, label: 'Chạy Đợt test', color: 'emerald' },
+        { id: 'gw', lane: 'dev', kind: 'gateway_xor', x: 752, dy: -22, label: 'Đạt?', color: 'amber' },
+        { id: 'd3', lane: 'dev', kind: 'task', x: 616, w: 136, h: 36, dy: 34, label: 'Bug & Fix Task', color: 'rose' },
+        { id: 'r1', lane: 'auto', kind: 'task', x: 752, w: 128, label: 'Đóng & Release', color: 'violet' },
+        { id: 'tm', lane: 'auto', kind: 'timer', x: 446, label: '17:30', color: 'amber' },
+        { id: 'erp', lane: 'auto', kind: 'service', x: 590, w: 132, label: 'Task Tổng ERP', color: 'violet' },
+        { id: 'e', lane: 'auto', kind: 'end', x: 874, label: 'Xong' }
+      ],
+      edges: [
+        { from: 's', to: 'a1', color: 'blue' },
+        { from: 'a1', to: 'a2', color: 'blue' },
+        { from: 'a2', to: 'd1', color: 'emerald' },
+        { from: 'd1', to: 'd2', color: 'emerald' },
+        { from: 'd2', to: 'gw', color: 'emerald' },
+        { from: 'gw', to: 'd3', fromSide: 'bottom', toSide: 'right', waypoints: [[752, 206]], label: 'Fail', color: 'rose', lx: 710, ly: 196 },
+        { from: 'd3', to: 'd1', fromSide: 'left', toSide: 'bottom', waypoints: [[446, 206]], label: 'Sửa xong', color: 'rose', lx: 500, ly: 196 },
+        { from: 'gw', to: 'r1', fromSide: 'bottom', toSide: 'top', waypoints: [[796, 150], [796, 250], [752, 250]], label: 'Pass', color: 'emerald', lx: 814, ly: 204 },
+        { from: 'r1', to: 'e', color: 'violet' },
+        { from: 'd1', to: 'tm', fromSide: 'left', toSide: 'top', waypoints: [[364, 150], [364, 260], [446, 260]], kind: 'msg', color: 'amber' },
+        { from: 'tm', to: 'erp', color: 'violet' }
+      ],
+      legend: true
+    };
+
+    const BPMN_WATERFALL = {
+      width: 920,
+      lanes: [
+        { id: 'org', title: 'PM & Các bên', sub: 'Phạm vi & Hợp đồng', color: 'blue', h: 96 },
+        { id: 'ba', title: 'BA & Trợ lý AI', sub: 'YC, UC, NFR', color: 'violet', h: 96 },
+        { id: 'fin', title: 'Kế toán', sub: 'Dự toán & KTKT', color: 'amber', h: 96 },
+        { id: 'qa', title: 'QA, ATTT & Hồ sơ', sub: 'Nghiệm thu', color: 'emerald', h: 112 }
+      ],
+      nodes: [
+        { id: 's', lane: 'org', kind: 'start', x: 162, label: 'Bắt đầu' },
+        { id: 'o1', lane: 'org', kind: 'task', x: 280, w: 134, label: 'Bên liên quan', sub: 'Mốc & TMĐT' },
+        { id: 'b1', lane: 'ba', kind: 'service', x: 280, w: 134, label: 'AI tách TOR', sub: 'YC, UC & 13 NFR', color: 'violet' },
+        { id: 'b2', lane: 'ba', kind: 'task', x: 446, w: 124, label: 'Chốt Baseline', color: 'violet' },
+        { id: 'g1', lane: 'fin', kind: 'gateway_and', x: 446, label: 'Song song', color: 'amber' },
+        { id: 'f1', lane: 'fin', kind: 'task', x: 590, w: 132, label: 'Tính ngược TMĐT', sub: 'Hoặc UCP + Excel', color: 'amber' },
+        { id: 'f2', lane: 'fin', kind: 'service', x: 754, w: 128, label: 'AI soạn KTKT', sub: 'Xuất DOCX', color: 'violet' },
+        { id: 'q1', lane: 'qa', kind: 'task', x: 446, w: 134, label: 'UAT & ATTT 27', color: 'emerald' },
+        { id: 'gw', lane: 'qa', kind: 'gateway_xor', x: 590, label: 'ATTT Đạt?', color: 'amber' },
+        { id: 'q2', lane: 'qa', kind: 'task', x: 754, w: 136, label: '23 Hồ sơ ZIP', sub: 'Bàn giao & Thanh toán', color: 'emerald' },
+        { id: 'e', lane: 'qa', kind: 'end', x: 880, label: 'Nghiệm thu' }
+      ],
+      edges: [
+        { from: 's', to: 'o1', color: 'blue' },
+        { from: 'o1', to: 'b1', color: 'violet' },
+        { from: 'b1', to: 'b2', color: 'violet' },
+        { from: 'b2', to: 'g1', color: 'amber' },
+        { from: 'g1', to: 'f1', color: 'amber' },
+        { from: 'f1', to: 'f2', color: 'violet' },
+        { from: 'g1', to: 'q1', color: 'emerald' },
+        { from: 'q1', to: 'gw', color: 'emerald' },
+        { from: 'gw', to: 'q2', color: 'emerald', label: 'Đạt' },
+        { from: 'f2', to: 'q2', kind: 'msg', color: 'amber', label: 'Đính kèm' },
+        { from: 'q2', to: 'e', color: 'emerald' }
+      ],
+      legend: false
+    };
+
+    const BPMN_HYBRID = {
+      width: 920,
+      lanes: [
+        { id: 'contract', title: 'Hợp đồng & CR', sub: 'PM / BA / Lãnh đạo', color: 'blue', h: 108 },
+        { id: 'sprint', title: 'Sprint 2 tuần', sub: 'Dev / Tester / Ops', color: 'emerald', h: 108 }
+      ],
+      nodes: [
+        { id: 's', lane: 'contract', kind: 'start', x: 162, label: 'Hợp đồng' },
+        { id: 'c1', lane: 'contract', kind: 'task', x: 292, w: 134, label: 'Tạo Mốc & UC' },
+        { id: 'c2', lane: 'contract', kind: 'task', x: 484, w: 136, label: 'Duyệt CR & v1.1', sub: 'Cập nhật SPI/CPI' },
+        { id: 'c3', lane: 'contract', kind: 'end', x: 840, label: 'Bàn giao' },
+        { id: 't1', lane: 'sprint', kind: 'task', x: 292, w: 134, label: 'Gắn Task -> Mốc', color: 'emerald' },
+        { id: 't2', lane: 'sprint', kind: 'task', x: 484, w: 136, label: 'Chạy Sprint & QA', color: 'emerald' },
+        { id: 't3', lane: 'sprint', kind: 'task', x: 676, w: 136, label: 'Publish Release', sub: 'Tự đóng Mốc', color: 'emerald' }
+      ],
+      edges: [
+        { from: 's', to: 'c1', color: 'blue' },
+        { from: 'c1', to: 'c2', color: 'blue' },
+        { from: 'c2', to: 'c3', color: 'blue' },
+        { from: 'c1', to: 't1', kind: 'msg', color: 'blue', label: 'Phân rã' },
+        { from: 't1', to: 't2', color: 'emerald' },
+        { from: 't2', to: 't3', color: 'emerald' },
+        { from: 't3', to: 'c3', kind: 'msg', color: 'emerald', label: 'Done Mốc' }
+      ]
+    };
+
+    const BPMN_KANBAN = {
+      width: 920,
+      lanes: [
+        { id: 'k', title: 'Phái sinh & Kanban', sub: 'Không cần Sprint', color: 'violet', h: 150 }
+      ],
+      nodes: [
+        { id: 's', lane: 'k', kind: 'start', x: 162, label: 'Dự án gốc' },
+        { id: 'gw', lane: 'k', kind: 'gateway_xor', x: 270, label: 'Chế độ?', color: 'amber' },
+        { id: 'b1', lane: 'k', kind: 'task', x: 430, w: 136, h: 40, dy: -36, label: 'Tham chiếu (Đọc)', color: 'slate' },
+        { id: 'b2', lane: 'k', kind: 'task', x: 430, w: 136, h: 40, dy: 36, label: 'Fork (Nhân bản)', color: 'violet' },
+        { id: 'k1', lane: 'k', kind: 'task', x: 616, w: 136, label: 'Kanban Liên tục', color: 'blue' },
+        { id: 'k2', lane: 'k', kind: 'task', x: 778, w: 120, label: 'SSL & Vá lỗi', color: 'emerald' },
+        { id: 'e', lane: 'k', kind: 'end', x: 882, label: 'Ổn định' }
+      ],
+      edges: [
+        { from: 's', to: 'gw', color: 'violet' },
+        { from: 'gw', to: 'b1', fromSide: 'top', toSide: 'left', color: 'slate' },
+        { from: 'gw', to: 'b2', fromSide: 'bottom', toSide: 'left', color: 'violet' },
+        { from: 'b1', to: 'k1', fromSide: 'right', toSide: 'left', split: 0.45, color: 'slate' },
+        { from: 'b2', to: 'k1', fromSide: 'right', toSide: 'left', split: 0.45, color: 'violet' },
+        { from: 'k1', to: 'k2', color: 'blue' },
+        { from: 'k2', to: 'e', color: 'emerald' }
+      ]
+    };
+
+    function drawAll() {
+      window.VHMT_DIAGRAMS.renderMindmap(document.getElementById('methodMindmap'), PICK_MM);
+      window.VHMT_DIAGRAMS.renderBpmn(document.getElementById('bpmnScrum'), BPMN_SCRUM);
+      window.VHMT_DIAGRAMS.renderBpmn(document.getElementById('bpmnWaterfall'), BPMN_WATERFALL);
+      window.VHMT_DIAGRAMS.renderBpmn(document.getElementById('bpmnHybrid'), BPMN_HYBRID);
+      window.VHMT_DIAGRAMS.renderBpmn(document.getElementById('bpmnKanban'), BPMN_KANBAN);
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
-      document.querySelectorAll('[data-arrow]').forEach((el) => {
-        el.innerHTML = window.vhmtIcon('arrowr', 20);
-      });
+      drawAll();
+      window.addEventListener('devpm-theme-change', drawAll);
     });
   </script>
 </body>

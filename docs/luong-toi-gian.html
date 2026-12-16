@@ -6,21 +6,17 @@
   <title>7 Luồng Tối giản Nhanh nhất — Dự án PM (vn.vhmt.devpm)</title>
   <link rel="stylesheet" href="../assets/theme.css">
   <style>
-    .fast-card {
+    .fast-sec {
       padding: 22px 0 8px;
       border-top: 1px solid var(--line);
       display: grid;
-      gap: 14px;
+      gap: 12px;
       scroll-margin-top: 74px;
     }
     .fast-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
     }
-    .fast-head h2 { margin: 0; font-size: 18.5px; }
+    .fast-head h2 { margin: 0 0 6px; font-size: 18.5px; }
   </style>
 </head>
 <body>
@@ -30,159 +26,97 @@
     <aside class="doc-toc">
       <h2>7 Luồng Nhanh</h2>
       <a href="#f1">1. Dev: 2 phút/ngày</a>
-      <a href="#f2">2. Trưởng phòng: 15s Duyệt ngày</a>
+      <a href="#f2">2. Trưởng phòng: 15s Duyệt</a>
       <a href="#f3">3. Tester: 30s Bug &amp; Retest</a>
       <a href="#f4">4. BA: 5 phút AI TOR &rarr; UC</a>
-      <a href="#f5">5. Kế toán: 3 phút Tính ngược</a>
-      <a href="#f6">6. PM: 3 phút Chốt tuần EVM</a>
+      <a href="#f5">5. Kế toán: 3 phút TMĐT</a>
+      <a href="#f6">6. PM: 3 phút Chốt tuần</a>
       <a href="#f7">7. DevOps: 2 phút Phát hành</a>
     </aside>
 
     <main class="doc-main">
-      <div class="card">
-        <h1 style="margin:0 0 8px;font-size:26px;">7 Luồng Tối giản (15 giây &ndash; 5 phút)</h1>
+      <section class="card">
+        <h1 style="margin:0 0 6px;font-size:26px;">7 Luồng Tối giản (15 giây &ndash; 5 phút)</h1>
         <p class="prose" style="margin:0;">
-          Nguyên tắc <strong>0 thao tác thừa</strong>: làm việc thật trên đúng màn hình của bạn, mọi thống kê tiến độ và báo cáo cuối ngày
-          do plugin tự động tổng hợp (khối nét đứt màu xanh trong sơ đồ).
+          Mỗi luồng dưới đây tách bạch rõ <strong>việc bạn bấm</strong> (ô nét liền) và <strong>việc plugin tự làm</strong> (ô nét đứt)
+          để bạn hoàn thành công việc với ít cú click nhất.
         </p>
-      </div>
+      </section>
 
-      <!-- F1: DEV -->
-      <section id="f1" class="fast-card">
+      <section id="f1" class="fast-sec">
         <div class="fast-head">
-          <div>
-            <h2>1. Dev: Quy trình 2 phút/ngày (Không cần gõ báo cáo cuối ngày)</h2>
-            <div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap;"><span class="chip ok">2 phút/ngày</span><span class="chip pri">Tiết kiệm 10 phút chiều</span></div>
-          </div>
+          <div><h2>1. Dev: 2 phút/ngày (Không cần gõ báo cáo cuối ngày)</h2><span class="chip ok">Tiết kiệm 10 phút mỗi chiều</span></div>
           <a class="btn btn-pri" href="../guide/index.html?axis=fast&scenario=fast-dev">Thử luồng Dev</a>
         </div>
-        <div class="flow-board">
-          <div class="flow-row">
-            <div class="flow-node"><div class="flow-node-head"><span class="flow-step-num">1</span><span class="chip pri">1 giây</span></div><div class="flow-node-title">Kéo Đang làm</div><div class="flow-node-path">Công việc &rarr; Của tôi</div><p class="flow-node-desc">Hệ thống tự ghi <code>actual_start</code>.</p></div>
-            <div class="flow-arrow" data-arrow></div>
-            <div class="flow-node"><div class="flow-node-head"><span class="flow-step-num">2</span><span class="chip pri">15 giây</span></div><div class="flow-node-title">Tick &amp; Log giờ</div><div class="flow-node-path">Drawer công việc</div><p class="flow-node-desc">Tự tính % tiến độ và trừ giờ còn lại.</p></div>
-            <div class="flow-arrow" data-arrow></div>
-            <div class="flow-node"><div class="flow-node-head"><span class="flow-step-num">3</span><span class="chip ok">5 giây</span></div><div class="flow-node-title">Chuyển Xong / Đã sửa</div><div class="flow-node-path">Kanban / Bug</div><p class="flow-node-desc">Tự ghi <code>done_at</code> và nhật ký hoạt động.</p></div>
-            <div class="flow-arrow" data-arrow></div>
-            <div class="flow-node auto"><div class="flow-node-head"><span class="flow-step-num">A</span><span class="chip pri">Tự động 17:30</span></div><div class="flow-node-title">Task Tổng lên ERP</div><p class="flow-node-desc">Gom thành 1 Task Tổng gửi Trưởng phòng duyệt.</p></div>
-          </div>
+        <div class="diagram-shell"><div id="bpmnF1"></div></div>
+        <div class="explain-block">
+          <div class="explain-item"><h3>Bước 1–3 (Bạn làm 2 phút)</h3><p>Mở <strong>Công việc &rarr; Của tôi</strong>, kéo <em>Đang làm</em>, tick checklist &amp; log giờ rồi kéo <em>Xong</em>.</p></div>
+          <div class="explain-item"><h3>17:30 (Plugin tự làm)</h3><p>Tự gom các task đã xong và bug đã sửa thành 1 Task Tổng gửi sang Kanban Làm việc.</p></div>
         </div>
       </section>
 
-      <!-- F2: APPROVER -->
-      <section id="f2" class="fast-card">
+      <section id="f2" class="fast-sec">
         <div class="fast-head">
-          <div>
-            <h2>2. Trưởng phòng / Giám đốc: Duyệt Báo cáo Ngày trong 15 giây</h2>
-            <div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap;"><span class="chip ok">15 giây</span><span class="chip pri">1 Click duy nhất</span></div>
-          </div>
-          <a class="btn btn-pri" href="../guide/index.html?axis=fast&scenario=fast-approver">Thử luồng Duyệt ngày</a>
+          <div><h2>2. Trưởng phòng / Giám đốc: Duyệt Báo cáo Ngày trong 15 giây</h2><span class="chip ok">1 Click duy nhất</span></div>
+          <a class="btn btn-pri" href="../guide/index.html?axis=fast&scenario=fast-approver">Thử Duyệt ngày</a>
         </div>
-        <div class="flow-board">
-          <div class="flow-row">
-            <div class="flow-node"><div class="flow-node-head"><span class="flow-step-num">1</span><span class="chip pri">Mở</span></div><div class="flow-node-title">Mở Duyệt ngày</div><div class="flow-node-path">Công việc &rarr; Duyệt ngày</div><p class="flow-node-desc">Xem badge số nhân sự chờ duyệt.</p></div>
-            <div class="flow-arrow" data-arrow></div>
-            <div class="flow-node"><div class="flow-node-head"><span class="flow-step-num">2</span><span class="chip ok">1 Click</span></div><div class="flow-node-title">Bấm Duyệt cả ngày</div><div class="flow-node-path">Nút Duyệt cả ngày</div><p class="flow-node-desc">Duyệt trọn bộ task tổng của nhân sự.</p></div>
-            <div class="flow-arrow" data-arrow></div>
-            <div class="flow-node auto"><div class="flow-node-head"><span class="flow-step-num">A</span><span class="chip ok">Đồng bộ ERP</span></div><div class="flow-node-title">ERP chuyển Xong</div><p class="flow-node-desc">Kanban Làm việc tự cập nhật trạng thái Xong.</p></div>
-          </div>
+        <div class="diagram-shell"><div id="bpmnF2"></div></div>
+        <div class="explain-block">
+          <div class="explain-item"><h3>1 Click trong Plugin</h3><p>Mở <strong>Công việc &rarr; Duyệt ngày</strong>, bấm <strong>Duyệt cả ngày</strong> cho từng nhân sự (hoặc <em>Duyệt tất cả</em>).</p></div>
+          <div class="explain-item"><h3>Kết quả trên ERP</h3><p>Toàn bộ Task Tổng của nhân sự đó trên Kanban Làm việc lập tức chuyển sang trạng thái <strong>Xong</strong>.</p></div>
         </div>
       </section>
 
-      <!-- F3: TESTER -->
-      <section id="f3" class="fast-card">
+      <section id="f3" class="fast-sec">
         <div class="fast-head">
-          <div>
-            <h2>3. Tester: Log Bug &amp; Retest trong 30 giây</h2>
-            <div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap;"><span class="chip ok">30 giây</span><span class="chip warn">Không nhập lại tay</span></div>
-          </div>
+          <div><h2>3. Tester: Log Bug &amp; Retest trong 30 giây</h2><span class="chip warn">Không nhập lại dữ liệu</span></div>
           <a class="btn btn-pri" href="../guide/index.html?axis=fast&scenario=fast-tester">Thử luồng Tester</a>
         </div>
-        <div class="flow-board">
-          <div class="flow-row">
-            <div class="flow-node"><div class="flow-node-head"><span class="flow-step-num">1</span><span class="chip bad">15 giây</span></div><div class="flow-node-title">Bấm Fail + Bug</div><div class="flow-node-path">Kiểm thử &rarr; Đợt test</div><p class="flow-node-desc">Tự sinh BUG-xxxx kế thừa bước lỗi, Expected &amp; Build.</p></div>
-            <div class="flow-arrow" data-arrow></div>
-            <div class="flow-node"><div class="flow-node-head"><span class="flow-step-num">2</span><span class="chip ok">15 giây</span></div><div class="flow-node-title">Bấm Retest Đạt</div><div class="flow-node-path">Kiểm thử &rarr; Bugs</div><p class="flow-node-desc">Tự đóng Bug (<code>closed</code>) hoặc mở lại nếu lỗi.</p></div>
-            <div class="flow-arrow" data-arrow></div>
-            <div class="flow-node auto"><div class="flow-node-head"><span class="flow-step-num">A</span><span class="chip ok">Tự động</span></div><div class="flow-node-title">Tick Xong trên ERP</div><p class="flow-node-desc">Mục checklist trên Task Tổng tự đánh dấu [Đã đóng].</p></div>
-          </div>
+        <div class="diagram-shell"><div id="bpmnF3"></div></div>
+        <div class="explain-block">
+          <div class="explain-item"><h3>15s Tạo Bug từ Đợt test</h3><p>Bấm <strong>Fail + Bug</strong> ở dòng testcase lỗi để sinh ngay Bug có sẵn Expected, bước lỗi và bản build.</p></div>
+          <div class="explain-item"><h3>15s Retest đóng Bug</h3><p>Khi Dev sửa xong, bấm <strong>Retest Đạt</strong> để đóng Bug và tự động tick [Đã đóng] trên checklist ERP.</p></div>
         </div>
       </section>
 
-      <!-- F4: BA -->
-      <section id="f4" class="fast-card">
+      <section id="f4" class="fast-sec">
         <div class="fast-head">
-          <div>
-            <h2>4. BA: Từ văn bản TOR đến Bộ Testcase trong 5 phút (Nhờ AI)</h2>
-            <div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap;"><span class="chip vio">AI Hỗ trợ</span><span class="chip ok">5 phút</span></div>
-          </div>
+          <div><h2>4. BA: Từ văn bản TOR đến Bộ Testcase trong 5 phút (Nhờ AI)</h2><span class="chip vio">AI Hỗ trợ</span></div>
           <a class="btn btn-pri" href="../guide/index.html?axis=fast&scenario=fast-ba">Thử luồng BA</a>
         </div>
-        <div class="flow-board">
-          <div class="flow-row">
-            <div class="flow-node auto"><div class="flow-node-head"><span class="flow-step-num">1</span><span class="chip vio">2 phút</span></div><div class="flow-node-title">AI tách Yêu cầu</div><div class="flow-node-path">Phân tích &rarr; Yêu cầu</div><p class="flow-node-desc">Dán văn bản TOR, duyệt danh sách YC-xxx đề xuất.</p></div>
-            <div class="flow-arrow" data-arrow></div>
-            <div class="flow-node"><div class="flow-node-head"><span class="flow-step-num">2</span><span class="chip pri">1 phút</span></div><div class="flow-node-title">Chuyển thành UC</div><div class="flow-node-path">Phân tích &rarr; YC &rarr; UC</div><p class="flow-node-desc">Chuyển hàng loạt YC chưa phủ thành Use Case.</p></div>
-            <div class="flow-arrow" data-arrow></div>
-            <div class="flow-node auto"><div class="flow-node-head"><span class="flow-step-num">3</span><span class="chip vio">2 phút</span></div><div class="flow-node-title">AI sinh Testcase</div><div class="flow-node-path">Drawer Use Case</div><p class="flow-node-desc">Sinh sẵn kịch bản test chi tiết lưu vào thư viện QA.</p></div>
-          </div>
+        <div class="diagram-shell"><div id="bpmnF4"></div></div>
+        <div class="explain-block">
+          <div class="explain-item"><h3>AI tách TOR &rarr; UC</h3><p>Dán nội dung TOR vào <strong>AI tách yêu cầu</strong>, duyệt danh sách rồi chuyển hàng loạt thành Use Case.</p></div>
+          <div class="explain-item"><h3>AI sinh sẵn Testcase</h3><p>Ngay trong Drawer Use Case, bấm <strong>AI sinh testcase</strong> để tạo bộ kịch bản test cho Tester.</p></div>
         </div>
       </section>
 
-      <!-- F5: ACCOUNTANT -->
-      <section id="f5" class="fast-card">
+      <section id="f5" class="fast-sec">
         <div class="fast-head">
-          <div>
-            <h2>5. Kế toán / PM: Tính ngược TMĐT ra Dự toán &amp; BC KTKT trong 3 phút</h2>
-            <div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap;"><span class="chip ok">3 phút</span><span class="chip pri">Khớp số liệu 100%</span></div>
-          </div>
-          <a class="btn btn-pri" href="../guide/index.html?axis=fast&scenario=fast-finance">Thử luồng Tính ngược</a>
+          <div><h2>5. Kế toán / PM: Tính ngược TMĐT ra Dự toán &amp; BC KTKT trong 3 phút</h2><span class="chip ok">Khớp số liệu 100%</span></div>
+          <a class="btn btn-pri" href="../guide/index.html?axis=fast&scenario=fast-finance">Thử Tính ngược</a>
         </div>
-        <div class="flow-board">
-          <div class="flow-row">
-            <div class="flow-node"><div class="flow-node-head"><span class="flow-step-num">1</span><span class="chip pri">1 phút</span></div><div class="flow-node-title">Tính ngược TMĐT</div><div class="flow-node-path">Hồ sơ &amp; dự toán &rarr; Tính ngược</div><p class="flow-node-desc">Nhập TMĐT, bấm <em>Áp vào dự toán</em> &rarr; <em>Xuất Excel</em>.</p></div>
-            <div class="flow-arrow" data-arrow></div>
-            <div class="flow-node auto"><div class="flow-node-head"><span class="flow-step-num">2</span><span class="chip vio">2 phút</span></div><div class="flow-node-title">AI soạn BC KTKT</div><div class="flow-node-path">Hồ sơ &amp; dự toán &rarr; BC KTKT</div><p class="flow-node-desc">Gắn dự toán vừa tạo, bấm <em>AI soạn khối</em> &rarr; <em>Xuất Word</em>.</p></div>
-          </div>
+        <div class="diagram-shell"><div id="bpmnF5"></div></div>
+        <div class="explain-block">
+          <div class="explain-item"><h3>1 phút Tính ngược TMĐT</h3><p>Nhập Tổng mức đầu tư &rarr; bấm <em>Tính ngược</em> &rarr; <em>Áp vào dự toán</em> &rarr; <em>Xuất Excel</em>.</p></div>
+          <div class="explain-item"><h3>2 phút BC KTKT bằng AI</h3><p>Gắn dự toán vừa tạo, bấm <em>AI soạn khối</em> và xuất ngay file Word (<code>.docx</code>).</p></div>
         </div>
       </section>
 
-      <!-- F6: PM -->
-      <section id="f6" class="fast-card">
+      <section id="f6" class="fast-sec">
         <div class="fast-head">
-          <div>
-            <h2>6. PM: Kiểm soát Sức khoẻ Dự án đầu tuần trong 3 phút</h2>
-            <div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap;"><span class="chip ok">3 phút/tuần</span></div>
-          </div>
-          <a class="btn" href="../guide/index.html?axis=role&scenario=role-pm">Xem mô phỏng PM</a>
+          <div><h2>6. PM: Kiểm soát Sức khoẻ Dự án đầu tuần trong 3 phút</h2><span class="chip pri">3 phút/tuần</span></div>
+          <a class="btn" href="../guide/index.html?axis=role&scenario=role-pm">Mô phỏng PM</a>
         </div>
-        <div class="flow-board">
-          <div class="flow-row">
-            <div class="flow-node"><div class="flow-node-head"><span class="flow-step-num">1</span><span class="chip pri">1 phút</span></div><div class="flow-node-title">Soi SPI/CPI &amp; Quá hạn</div><div class="flow-node-path">Tổng quan &rarr; Tổng quan</div><p class="flow-node-desc">Xem dải KPI và cảnh báo đỏ/cam.</p></div>
-            <div class="flow-arrow" data-arrow></div>
-            <div class="flow-node"><div class="flow-node-head"><span class="flow-step-num">2</span><span class="chip warn">1 phút</span></div><div class="flow-node-title">Cân đối Nguồn lực</div><p class="flow-node-desc">Điều chuyển việc nếu ai vượt &gt;100% tải tuần.</p></div>
-            <div class="flow-arrow" data-arrow></div>
-            <div class="flow-node ok-node"><div class="flow-node-head"><span class="flow-step-num">3</span><span class="chip ok">1 phút</span></div><div class="flow-node-title">Chốt &amp; Mở Sprint mới</div><p class="flow-node-desc">Đóng Sprint cũ, việc tồn tự chuyển sang Sprint mới.</p></div>
-          </div>
-        </div>
+        <div class="diagram-shell"><div id="bpmnF6"></div></div>
       </section>
 
-      <!-- F7: DEVOPS -->
-      <section id="f7" class="fast-card">
+      <section id="f7" class="fast-sec">
         <div class="fast-head">
-          <div>
-            <h2>7. DevOps: Đóng băng, Phát hành &amp; Triển khai trong 2 phút</h2>
-            <div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap;"><span class="chip ok">2 phút</span></div>
-          </div>
-          <a class="btn" href="../guide/index.html?axis=role&scenario=role-devops">Xem mô phỏng DevOps</a>
+          <div><h2>7. DevOps: Đóng băng, Phát hành &amp; Triển khai trong 2 phút</h2><span class="chip pri">2 phút</span></div>
+          <a class="btn" href="../guide/index.html?axis=role&scenario=role-devops">Mô phỏng DevOps</a>
         </div>
-        <div class="flow-board">
-          <div class="flow-row">
-            <div class="flow-node"><div class="flow-node-head"><span class="flow-step-num">1</span><span class="chip pri">30 giây</span></div><div class="flow-node-title">Đóng băng &amp; Phát hành</div><div class="flow-node-path">Triển khai &rarr; Phát hành</div><p class="flow-node-desc">Bấm <em>Đóng băng</em> &rarr; <em>Phát hành</em> (tự cập nhật mốc).</p></div>
-            <div class="flow-arrow" data-arrow></div>
-            <div class="flow-node ok-node"><div class="flow-node-head"><span class="flow-step-num">2</span><span class="chip ok">90 giây</span></div><div class="flow-node-title">Checklist Triển khai PROD</div><div class="flow-node-path">Triển khai &rarr; Phát hành</div><p class="flow-node-desc">Tick checklist triển khai và chốt trạng thái Thành công.</p></div>
-          </div>
-        </div>
+        <div class="diagram-shell"><div id="bpmnF7"></div></div>
       </section>
     </main>
   </div>
@@ -190,9 +124,126 @@
   <div id="siteFooter" data-root=".."></div>
   <script src="../assets/icons.js"></script>
   <script src="../assets/nav.js"></script>
+  <script src="../assets/diagrams.js"></script>
   <script>
+    'use strict';
+
+    const FAST_SPECS = {
+      bpmnF1: {
+        width: 860, hideLaneHeader: true,
+        lanes: [{ id: 'f', color: 'blue', h: 96 }],
+        nodes: [
+          { id: 's', lane: 'f', kind: 'start', x: 56, label: 'Sáng' },
+          { id: 'n1', lane: 'f', kind: 'task', x: 196, w: 136, label: 'Kéo Đang làm', sub: '1 giây' },
+          { id: 'n2', lane: 'f', kind: 'task', x: 376, w: 136, label: 'Tick & Log giờ', sub: '15 giây' },
+          { id: 'n3', lane: 'f', kind: 'task', x: 556, w: 136, label: 'Chuyển Xong', sub: '5 giây', color: 'emerald' },
+          { id: 'n4', lane: 'f', kind: 'service', x: 744, w: 150, label: '17:30 Gửi ERP', sub: 'Tự động hoàn toàn', color: 'violet' }
+        ],
+        edges: [
+          { from: 's', to: 'n1', color: 'blue' }, { from: 'n1', to: 'n2', color: 'blue' },
+          { from: 'n2', to: 'n3', color: 'emerald' }, { from: 'n3', to: 'n4', kind: 'msg', color: 'violet' }
+        ]
+      },
+      bpmnF2: {
+        width: 860, hideLaneHeader: true,
+        lanes: [{ id: 'f', color: 'emerald', h: 96 }],
+        nodes: [
+          { id: 's', lane: 'f', kind: 'timer', x: 64, label: '17:30', color: 'amber' },
+          { id: 'n1', lane: 'f', kind: 'task', x: 226, w: 150, label: 'Mở Duyệt ngày', color: 'emerald' },
+          { id: 'n2', lane: 'f', kind: 'task', x: 440, w: 154, label: 'Bấm Duyệt cả ngày', sub: '1 Click · 15 giây', color: 'emerald' },
+          { id: 'n3', lane: 'f', kind: 'service', x: 660, w: 150, label: 'ERP -> Xong', sub: 'Tự đồng bộ', color: 'violet' },
+          { id: 'e', lane: 'f', kind: 'end', x: 808, label: 'Xong' }
+        ],
+        edges: [
+          { from: 's', to: 'n1', color: 'emerald' }, { from: 'n1', to: 'n2', color: 'emerald' },
+          { from: 'n2', to: 'n3', kind: 'msg', color: 'violet' }, { from: 'n3', to: 'e', color: 'emerald' }
+        ]
+      },
+      bpmnF3: {
+        width: 860, hideLaneHeader: true,
+        lanes: [{ id: 'f', color: 'amber', h: 96 }],
+        nodes: [
+          { id: 's', lane: 'f', kind: 'start', x: 56, label: 'Đợt test' },
+          { id: 'n1', lane: 'f', kind: 'task', x: 210, w: 150, label: 'Bấm Fail + Bug', sub: '15 giây · Tự điền', color: 'rose' },
+          { id: 'n2', lane: 'f', kind: 'task', x: 430, w: 150, label: 'Bấm Retest Đạt', sub: '15 giây · Tự đóng', color: 'emerald' },
+          { id: 'n3', lane: 'f', kind: 'service', x: 656, w: 154, label: 'Tick Xong ERP', sub: 'Tự phản chiếu', color: 'violet' },
+          { id: 'e', lane: 'f', kind: 'end', x: 808, label: 'Đóng Bug' }
+        ],
+        edges: [
+          { from: 's', to: 'n1', color: 'rose' }, { from: 'n1', to: 'n2', color: 'emerald' },
+          { from: 'n2', to: 'n3', kind: 'msg', color: 'violet' }, { from: 'n3', to: 'e', color: 'emerald' }
+        ]
+      },
+      bpmnF4: {
+        width: 860, hideLaneHeader: true,
+        lanes: [{ id: 'f', color: 'violet', h: 96 }],
+        nodes: [
+          { id: 's', lane: 'f', kind: 'start', x: 56, label: 'File TOR' },
+          { id: 'n1', lane: 'f', kind: 'service', x: 220, w: 152, label: 'AI tách Yêu cầu', sub: '2 phút', color: 'violet' },
+          { id: 'n2', lane: 'f', kind: 'task', x: 440, w: 152, label: 'Chuyển thành UC', sub: '1 phút', color: 'blue' },
+          { id: 'n3', lane: 'f', kind: 'service', x: 660, w: 152, label: 'AI sinh Testcase', sub: '2 phút', color: 'violet' },
+          { id: 'e', lane: 'f', kind: 'end', x: 808, label: 'Sẵn sàng' }
+        ],
+        edges: [
+          { from: 's', to: 'n1', color: 'violet' }, { from: 'n1', to: 'n2', color: 'blue' },
+          { from: 'n2', to: 'n3', color: 'violet' }, { from: 'n3', to: 'e', color: 'emerald' }
+        ]
+      },
+      bpmnF5: {
+        width: 860, hideLaneHeader: true,
+        lanes: [{ id: 'f', color: 'cyan', h: 96 }],
+        nodes: [
+          { id: 's', lane: 'f', kind: 'start', x: 56, label: 'TMĐT' },
+          { id: 'n1', lane: 'f', kind: 'task', x: 214, w: 152, label: 'Tính ngược TMĐT', sub: '1 phút', color: 'cyan' },
+          { id: 'n2', lane: 'f', kind: 'task', x: 434, w: 152, label: 'Áp Dự toán & Excel', color: 'blue' },
+          { id: 'n3', lane: 'f', kind: 'service', x: 656, w: 156, label: 'AI soạn BC KTKT', sub: '2 phút · Xuất DOCX', color: 'violet' },
+          { id: 'e', lane: 'f', kind: 'end', x: 808, label: 'Xuất file' }
+        ],
+        edges: [
+          { from: 's', to: 'n1', color: 'cyan' }, { from: 'n1', to: 'n2', color: 'blue' },
+          { from: 'n2', to: 'n3', color: 'violet' }, { from: 'n3', to: 'e', color: 'emerald' }
+        ]
+      },
+      bpmnF6: {
+        width: 860, hideLaneHeader: true,
+        lanes: [{ id: 'f', color: 'blue', h: 96 }],
+        nodes: [
+          { id: 's', lane: 'f', kind: 'start', x: 56, label: 'Đầu tuần' },
+          { id: 'n1', lane: 'f', kind: 'task', x: 220, w: 152, label: 'Soi SPI/CPI & Trễ', sub: '1 phút' },
+          { id: 'n2', lane: 'f', kind: 'task', x: 440, w: 152, label: 'Cân đối Nguồn lực', sub: '1 phút', color: 'amber' },
+          { id: 'n3', lane: 'f', kind: 'task', x: 660, w: 152, label: 'Đóng & Mở Sprint', sub: '1 phút', color: 'emerald' },
+          { id: 'e', lane: 'f', kind: 'end', x: 808, label: 'Kiểm soát' }
+        ],
+        edges: [
+          { from: 's', to: 'n1', color: 'blue' }, { from: 'n1', to: 'n2', color: 'amber' },
+          { from: 'n2', to: 'n3', color: 'emerald' }, { from: 'n3', to: 'e', color: 'emerald' }
+        ]
+      },
+      bpmnF7: {
+        width: 860, hideLaneHeader: true,
+        lanes: [{ id: 'f', color: 'emerald', h: 96 }],
+        nodes: [
+          { id: 's', lane: 'f', kind: 'start', x: 56, label: 'Build' },
+          { id: 'n1', lane: 'f', kind: 'task', x: 230, w: 156, label: 'Freeze & Publish', sub: '30 giây', color: 'blue' },
+          { id: 'n2', lane: 'f', kind: 'task', x: 470, w: 164, label: 'Checklist Deploy PROD', sub: '90 giây', color: 'emerald' },
+          { id: 'e', lane: 'f', kind: 'end', x: 700, label: 'Go-live' }
+        ],
+        edges: [
+          { from: 's', to: 'n1', color: 'blue' }, { from: 'n1', to: 'n2', color: 'emerald' },
+          { from: 'n2', to: 'e', color: 'emerald' }
+        ]
+      }
+    };
+
+    function drawFast() {
+      Object.keys(FAST_SPECS).forEach((id) => {
+        window.VHMT_DIAGRAMS.renderBpmn(document.getElementById(id), FAST_SPECS[id]);
+      });
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
-      document.querySelectorAll('[data-arrow]').forEach((el) => { el.innerHTML = window.vhmtIcon('arrowr', 20); });
+      drawFast();
+      window.addEventListener('devpm-theme-change', drawFast);
     });
   </script>
 </body>

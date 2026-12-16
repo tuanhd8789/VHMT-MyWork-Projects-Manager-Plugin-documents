@@ -16,16 +16,16 @@
         <div>
           <h1>Quản lý dự án phần mềm toàn vòng đời — từ Yêu cầu đến Nghiệm thu &amp; ERP</h1>
           <p class="hero-lead">
-            Một hệ thống duy nhất trong VHMT Mywork cho cả <strong>lớp sản phẩm</strong> (Phân hệ, Yêu cầu, Use Case, CSDL, ATTT, Dự toán UCP, BC KTKT)
+            Một hệ thống duy nhất ngay trong VHMT Mywork cho cả <strong>lớp sản phẩm</strong> (Yêu cầu, Use Case, CSDL, ATTT, Dự toán UCP, BC KTKT)
             lẫn <strong>lớp công việc kỹ thuật</strong> (Kanban, Sprint, Test Run, Bug), tự động gom báo cáo cuối ngày lúc 17:30 về Kanban Làm việc.
           </p>
           <div class="hero-cta">
             <a class="btn btn-pri" href="../guide/index.html">Trải nghiệm Mô phỏng Giao diện</a>
-            <a class="btn" href="../index.html">Xem Bản đồ Hệ thống</a>
+            <a class="btn" href="../index.html">Xem 3 Sơ đồ Hệ thống</a>
             <a class="btn" href="../docs/luong-toi-gian.html">7 Luồng Nhanh 15s–5p</a>
           </div>
           <div class="trust-pills">
-            <span class="chip pri">9 nhóm · 40 màn hình</span>
+            <span class="chip pri">9 nhóm &middot; 40 màn hình</span>
             <span class="chip ok">Duyệt ngày 1 chạm</span>
             <span class="chip warn">UCP &amp; Tính ngược TMĐT</span>
             <span class="chip vio">AI tách TOR &amp; BC KTKT</span>
@@ -34,11 +34,11 @@
 
         <div class="live-win" aria-label="Xem trước giao diện plugin">
           <div class="live-win-hdr">
-            <span>HSCV · Hồ sơ công việc Sở Nội vụ</span>
-            <span class="chip ok">SPI 1.02 · Đúng hạn</span>
+            <span>HSCV &middot; Hồ sơ công việc Sở Nội vụ</span>
+            <span class="chip ok">SPI 1.02 &middot; Đúng hạn</span>
           </div>
           <div class="live-win-tabs">
-            <button class="lw-tab active" data-tab="trace" type="button">Ma trận YC → UC</button>
+            <button class="lw-tab active" data-tab="trace" type="button">Ma trận YC &rarr; UC</button>
             <button class="lw-tab" data-tab="sprint" type="button">Sprint &amp; Kanban</button>
             <button class="lw-tab" data-tab="erp" type="button">Task Tổng 17:30</button>
           </div>
@@ -50,29 +50,22 @@
     <section class="landing-sec">
       <div class="sec-head">
         <div>
-          <h2>Giải quyết triệt để bài toán quản lý dự án phần mềm</h2>
-          <p>Không làm loãng Kanban chung của công ty, nhưng vẫn kiểm soát từng dòng đặc tả và từng giờ công thực tế.</p>
+          <h2>Sơ đồ Chuyển đổi Dữ liệu sang Kanban Làm việc lúc 17:30</h2>
+          <p>Đội kỹ thuật làm việc chi tiết trong plugin; ERP công ty chỉ nhận 1 Task Tổng gọn sạch mỗi ngày kèm checklist tự cập nhật.</p>
         </div>
+        <a class="btn btn-sm" href="../guide/index.html?axis=fast&scenario=fast-approver">Thử Duyệt ngày 15s</a>
       </div>
-
-      <div class="flow-board">
-        <div class="grid-2">
-          <div style="padding:14px 16px;background:var(--card);border-radius:10px;border:1px solid var(--line);">
-            <h3 style="margin:0 0 10px;font-size:16px;color:var(--bad-text);">Cách làm rời rạc truyền thống</h3>
-            <div style="display:grid;gap:8px;">
-              <div class="lw-row"><span>Word / Excel / Jira tách rời</span><span class="chip bad">Đứt gãy truy vết</span></div>
-              <div class="lw-row"><span>Đổ trăm task kỹ thuật lên ERP</span><span class="chip bad">Loãng Kanban chung</span></div>
-              <div class="lw-row"><span>Tính UCP &amp; 23 hồ sơ bằng tay</span><span class="chip bad">Tốn hàng tuần</span></div>
-            </div>
-          </div>
-          <div style="padding:14px 16px;background:var(--card);border-radius:10px;border:1px solid var(--ok-bd);">
-            <h3 style="margin:0 0 10px;font-size:16px;color:var(--ok-text);">Với Dự án PM (vn.vhmt.devpm)</h3>
-            <div style="display:grid;gap:8px;">
-              <div class="lw-row"><span>Yêu cầu → UC → Task → Bug → Release</span><span class="chip ok">Truy vết 100%</span></div>
-              <div class="lw-row"><span>17:30 tự gom 1 Task Tổng/người/loại</span><span class="chip ok">ERP gọn sạch</span></div>
-              <div class="lw-row"><span>UCP, Tính ngược TMĐT &amp; AI soạn hồ sơ</span><span class="chip ok">Xuất Word/Excel</span></div>
-            </div>
-          </div>
+      <div class="diagram-shell">
+        <div id="landingBpmnHost"></div>
+      </div>
+      <div class="explain-block">
+        <div class="explain-item">
+          <h3>Không gõ lại báo cáo cuối ngày</h3>
+          <p>Dev kéo thẻ xong, Tester chấm test hay log bug đều tự ghi vào nhật ký hoạt động; 17:30 plugin tự gom và đẩy sang ERP.</p>
+        </div>
+        <div class="explain-item">
+          <h3>Checklist tự phản chiếu trạng thái</h3>
+          <p>Khi Bug được đóng hoặc Testcase được duyệt, mục checklist tương ứng trên Task Tổng ERP tự tick Xong mà không mở lại luồng duyệt.</p>
         </div>
       </div>
     </section>
@@ -81,28 +74,12 @@
       <div class="sec-head">
         <div>
           <h2>Sơ đồ Luồng Dự toán Kép: UCP Xuôi &amp; Tính ngược từ TMĐT</h2>
-          <p>Dù bạn bắt đầu từ danh sách Use Case hay từ Tổng mức đầu tư (TMĐT) được giao, số liệu đều quy tụ về một bảng dự toán và BC KTKT thống nhất.</p>
+          <p>Hội tụ cả hai hướng lập dự toán (từ danh sách Use Case đi lên hoặc từ Tổng mức đầu tư tính ngược xuống) vào cùng một bộ BC KTKT &amp; 23 Hồ sơ.</p>
         </div>
         <a class="btn btn-sm" href="../guide/index.html?axis=fast&scenario=fast-finance">Thử Tính ngược TMĐT</a>
       </div>
-
-      <div class="flow-board">
-        <div class="bi-diagram">
-          <div class="flow-node" style="max-width:none;">
-            <div class="flow-node-head"><span class="flow-node-title">Luồng Xuôi (Bottom-Up UCP)</span><span class="chip pri">Từ kỹ thuật</span></div>
-            <p class="flow-node-desc">Tác nhân (TAW) + Use Case BMT (TBF) &rarr; UUCP &times; TCF &times; EF = AUCP &rarr; Nỗ lực E &rarr; Giá trị phần mềm G.</p>
-          </div>
-
-          <div class="flow-node auto" style="max-width:none;text-align:center;">
-            <div class="flow-node-head" style="justify-content:center;"><span class="flow-node-title">Hội tụ tại Dự toán &amp; BC KTKT</span></div>
-            <p class="flow-node-desc">Xuất Excel đa sheet (đọc số thành chữ) &amp; gọi AI soạn Báo cáo KTKT (.docx) + 23 Hồ sơ nghiệm thu (.zip).</p>
-          </div>
-
-          <div class="flow-node ok-node" style="max-width:none;">
-            <div class="flow-node-head"><span class="flow-node-title">Luồng Ngược (Top-Down TMĐT)</span><span class="chip ok">Từ ngân sách</span></div>
-            <p class="flow-node-desc">Nhập TMĐT mục tiêu &rarr; Giải lặp hội tụ (&lt; 1.000đ) ra G, E, AUCP &rarr; Phân bổ chỉ tiêu UC về từng phân hệ.</p>
-          </div>
-        </div>
+      <div class="diagram-shell">
+        <div id="landingEstimateHost"></div>
       </div>
     </section>
 
@@ -126,25 +103,8 @@
           <p>Dữ liệu nằm trọn trong hạ tầng nội bộ của đơn vị, chạy trên VHMT Mywork bản 1.39.0 trở lên.</p>
         </div>
       </div>
-
-      <div class="flow-board">
-        <div class="flow-grid">
-          <div class="flow-node">
-            <div class="flow-node-head"><span class="flow-step-num">1</span><span class="chip pri">Boss / Server</span></div>
-            <div class="flow-node-title">Lưu trữ SQLite cục bộ</div>
-            <p class="flow-node-desc">Toàn bộ dữ liệu và tệp đính kèm lưu tại máy Boss Desktop hoặc Docker Server; tự sao lưu 30 ngày gần nhất.</p>
-          </div>
-          <div class="flow-node">
-            <div class="flow-node-head"><span class="flow-step-num">2</span><span class="chip ok">Nhân viên</span></div>
-            <div class="flow-node-title">Truy cập qua Relay &amp; RBAC</div>
-            <p class="flow-node-desc">9 vai trò dự án kiểm quyền tại backend; máy chủ hạ tầng chỉ lưu tham chiếu vault, không lưu mật khẩu thô.</p>
-          </div>
-          <div class="flow-node">
-            <div class="flow-node-head"><span class="flow-step-num">3</span><span class="chip warn">Cài đặt</span></div>
-            <div class="flow-node-title">3 bước từ Kho ứng dụng</div>
-            <p class="flow-node-desc">Mở Kho ứng dụng VHMT &rarr; Nhóm Năng suất &amp; Công việc &rarr; Cài <strong>Quản lý dự án phần mềm</strong> (Windows/Linux/macOS).</p>
-          </div>
-        </div>
+      <div class="diagram-shell">
+        <div id="landingDeployHost"></div>
       </div>
     </section>
   </main>
@@ -153,6 +113,94 @@
 
   <script src="../assets/icons.js"></script>
   <script src="../assets/nav.js"></script>
+  <script src="../assets/diagrams.js"></script>
   <script src="app.js"></script>
+  <script>
+    'use strict';
+    const LANDING_BPMN = {
+      width: 920,
+      lanes: [
+        { id: 'staff', title: 'Đội kỹ thuật', sub: 'Dev / Tester / BA', color: 'blue', h: 112 },
+        { id: 'auto', title: 'Plugin (17:30)', sub: 'Tự động mỗi 15p', color: 'violet', h: 112 },
+        { id: 'mgr', title: 'Trưởng phòng', sub: 'Duyệt & ERP', color: 'emerald', h: 112 }
+      ],
+      nodes: [
+        { id: 's1', lane: 'staff', kind: 'start', x: 164, label: 'Làm việc' },
+        { id: 't1', lane: 'staff', kind: 'task', x: 290, w: 136, label: 'Sửa Bug / Xong CV', sub: 'Trong plugin' },
+        { id: 'tm', lane: 'auto', kind: 'timer', x: 290, label: 'Chốt 17:30', color: 'amber' },
+        { id: 'sv1', lane: 'auto', kind: 'service', x: 465, w: 146, label: 'Gom Task Tổng', sub: 'Trạng thái Xem xét', color: 'violet' },
+        { id: 'sv2', lane: 'auto', kind: 'service', x: 645, w: 140, label: 'Đồng bộ Checklist', sub: 'Tự tick [Đã đóng]', color: 'violet' },
+        { id: 'm1', lane: 'mgr', kind: 'task', x: 465, w: 146, label: 'Xem báo cáo ngày', sub: 'Công việc -> Duyệt ngày', color: 'emerald' },
+        { id: 'gw', lane: 'mgr', kind: 'gateway_xor', x: 635, label: 'Đạt?', color: 'amber' },
+        { id: 'm2', lane: 'mgr', kind: 'task', x: 775, w: 120, label: 'Duyệt cả ngày', sub: 'ERP -> Xong', color: 'emerald' },
+        { id: 'e1', lane: 'mgr', kind: 'end', x: 880, label: 'Xong' }
+      ],
+      edges: [
+        { from: 's1', to: 't1', color: 'blue' },
+        { from: 't1', to: 'tm', kind: 'msg', color: 'amber', label: 'activity_log' },
+        { from: 'tm', to: 'sv1', color: 'violet' },
+        { from: 'sv1', to: 'sv2', color: 'violet' },
+        { from: 'sv1', to: 'm1', kind: 'msg', color: 'emerald', label: '1 Task Tổng' },
+        { from: 'm1', to: 'gw', color: 'emerald' },
+        { from: 'gw', to: 'm2', color: 'emerald', label: 'Đạt' },
+        { from: 'm2', to: 'e1', color: 'emerald' }
+      ],
+      legend: true
+    };
+
+    const LANDING_EST = {
+      width: 920,
+      height: 230,
+      groups: [
+        { x: 14, y: 12, w: 260, h: 204, label: 'Hướng 1: Tính xuôi (UCP)', color: 'blue' },
+        { x: 324, y: 12, w: 270, h: 204, label: 'Trung tâm Dự toán & Hồ sơ', color: 'violet' },
+        { x: 644, y: 12, w: 260, h: 204, label: 'Hướng 2: Tính ngược TMĐT', color: 'emerald' }
+      ],
+      nodes: [
+        { id: 'u1', x: 32, y: 50, w: 224, h: 48, label: 'Tác nhân & Use Case', sub: 'TAW + TBF x TCF x EF', color: 'blue' },
+        { id: 'u2', x: 32, y: 126, w: 224, h: 48, label: 'Tính AUCP & Giá trị G', sub: 'Theo định mức chuẩn', color: 'blue' },
+
+        { id: 'c1', x: 344, y: 50, w: 230, h: 48, label: 'Bảng Dự toán Cây', sub: 'Xuất Excel + Số thành chữ', color: 'violet' },
+        { id: 'c2', x: 344, y: 126, w: 230, h: 48, label: 'BC KTKT & 23 Hồ sơ', sub: 'Soạn AI · Xuất DOCX / ZIP', color: 'violet' },
+
+        { id: 'r1', x: 662, y: 50, w: 224, h: 48, label: 'Nhập TMĐT mục tiêu', sub: 'VD: 4,8 tỷ đồng', color: 'emerald' },
+        { id: 'r2', x: 662, y: 126, w: 224, h: 48, label: 'Giải lặp -> G, AUCP', sub: 'Phân bổ từng phân hệ', color: 'emerald' }
+      ],
+      edges: [
+        { from: 'u1', to: 'u2', fromPt: [144, 98], toPt: [144, 126], color: 'blue' },
+        { from: 'u2', to: 'c1', fromPt: [256, 150], toPt: [344, 74], waypoints: [[296, 150], [296, 74]], label: 'Áp UCP', color: 'blue', lx: 300, ly: 112 },
+        { from: 'r1', to: 'r2', fromPt: [774, 98], toPt: [774, 126], color: 'emerald' },
+        { from: 'r2', to: 'c1', fromPt: [662, 150], toPt: [574, 74], waypoints: [[620, 150], [620, 74]], label: 'Áp ngược', color: 'emerald', lx: 618, ly: 112 },
+        { from: 'c1', to: 'c2', fromPt: [459, 98], toPt: [459, 126], color: 'violet' }
+      ]
+    };
+
+    const LANDING_DEPLOY = {
+      width: 920,
+      height: 150,
+      nodes: [
+        { id: 'b1', kind: 'db', x: 20, y: 26, w: 168, h: 92, label: 'Boss / Docker', sub: 'SQLite + Backup 30d', color: 'cyan' },
+        { id: 'b2', x: 282, y: 36, w: 184, h: 72, label: 'Boss2Client Relay', sub: 'Kiểm quyền 9 vai trò', color: 'blue' },
+        { id: 'b3', x: 546, y: 36, w: 168, h: 72, label: 'Máy Nhân viên', sub: 'Win / Linux / macOS', color: 'emerald' },
+        { id: 'b4', x: 764, y: 36, w: 140, h: 72, label: 'Kho Ứng dụng', sub: 'Cài trong 3 bước', color: 'amber' }
+      ],
+      edges: [
+        { from: 'b1', to: 'b2', fromPt: [188, 72], toPt: [282, 72], label: '~80MB RAM', color: 'cyan', lx: 235, ly: 56 },
+        { from: 'b2', to: 'b3', fromPt: [466, 72], toPt: [546, 72], label: 'Bảo mật', color: 'blue', lx: 506, ly: 56 },
+        { from: 'b4', to: 'b3', fromPt: [764, 72], toPt: [714, 72], dashed: true, color: 'amber' }
+      ]
+    };
+
+    function drawLandingDiagrams() {
+      window.VHMT_DIAGRAMS.renderBpmn(document.getElementById('landingBpmnHost'), LANDING_BPMN);
+      window.VHMT_DIAGRAMS.renderBlock(document.getElementById('landingEstimateHost'), LANDING_EST);
+      window.VHMT_DIAGRAMS.renderBlock(document.getElementById('landingDeployHost'), LANDING_DEPLOY);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      drawLandingDiagrams();
+      window.addEventListener('devpm-theme-change', drawLandingDiagrams);
+    });
+  </script>
 </body>
 </html>
