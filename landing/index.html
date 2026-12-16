@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VHMT Quản lý dự án phần mềm (vn.vhmt.devpm) — Landing Page</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-icon">
+          <svg class="svg-ic" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><path d="M14 17h7M17.5 14v7"></path></svg>
+        </span>
+        <span>Quản lý dự án phần mềm<span class="brand-sub">vn.vhmt.devpm · v1.0.0 · VHMT Mywork</span></span>
+      </a>
+      <nav class="nav-links">
+        <a href="#compare">Giải pháp</a>
+        <a href="#subsystems">12 Phân hệ</a>
+        <a href="#methodologies">4 Phương pháp</a>
+        <a href="#roles">Vai trò</a>
+        <a href="#install">Cài đặt</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="themeToggle" class="btn btn-icon" title="Đổi giao diện Sáng/Tối" aria-label="Đổi giao diện">
+          <svg class="svg-ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+        </button>
+        <a class="btn" href="../index.html">Tài liệu</a>
+        <a class="btn btn-pri" href="../guide/index.html">Hướng dẫn HTML</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <span class="badge badge-pri">Plugin chính thức cho VHMT Mywork ≥ 1.39.0</span>
+            <h1>Quản lý dự án phần mềm toàn vòng đời — từ Yêu cầu đến Nghiệm thu &amp; ERP</h1>
+            <p class="lead">
+              Quản trị trọn vẹn <strong>lớp sản phẩm</strong> (Phân hệ, Yêu cầu, Use Case, CSDL, ATTT) song hành cùng
+              <strong>hệ thống công việc độc lập</strong> (Kanban, Sprint, Bug) và tự động gom thành <strong>Task Tổng cuối ngày</strong> gửi về Kanban Làm việc.
+            </p>
+            <div class="hero-cta">
+              <a class="btn btn-pri" href="../guide/index.html">
+                <svg class="svg-ic" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                Trải nghiệm Hướng dẫn Động
+              </a>
+              <a class="btn" href="../index.html">
+                <svg class="svg-ic" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+                Sổ tay Hướng dẫn Người dùng
+              </a>
+            </div>
+          </div>
+
+          <div class="preview-card">
+            <div class="preview-top">
+              <span>HSCV · Hồ sơ công việc</span>
+              <span class="badge badge-ok">SPI 1.02 · Tốt</span>
+            </div>
+            <div class="preview-pills">
+              <span class="pill">Tổng quan</span>
+              <span class="pill active">Phân tích</span>
+              <span class="pill">Công việc</span>
+              <span class="pill">Kiểm thử</span>
+              <span class="pill">ATTT</span>
+              <span class="pill">Dự toán</span>
+              <span class="pill">Duyệt ngày</span>
+            </div>
+            <div class="preview-body">
+              <div class="mini-kpis">
+                <div class="mini-kpi"><span>Use Case</span><strong>24 / 28</strong></div>
+                <div class="mini-kpi"><span>Độ phủ YC</span><strong>100%</strong></div>
+                <div class="mini-kpi"><span>Task Tổng 17:30</span><strong>Đã đồng bộ</strong></div>
+              </div>
+              <div class="mini-row">
+                <span><strong>UC-PH01-003</strong> · Tiếp nhận &amp; cấp mã hồ sơ</span>
+                <span class="badge badge-ok">Đã duyệt</span>
+              </div>
+              <div class="mini-row">
+                <span><strong>BUG-0014</strong> · Ký số hàng loạt bị timeout</span>
+                <span class="badge badge-warn">Đang sửa</span>
+              </div>
+              <div class="mini-row">
+                <span><strong>17:30 ERP</strong> · [HSCV] Sửa bug · 16/12 (3 mục)</span>
+                <span class="badge badge-pri">Chờ duyệt</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="metrics-strip" style="margin-top:22px;">
+          <div class="metric-tile"><div class="val">40</div><div class="lbl">Màn hình nghiệp vụ</div></div>
+          <div class="metric-tile"><div class="val">12</div><div class="lbl">Phân hệ khép kín</div></div>
+          <div class="metric-tile"><div class="val">209</div><div class="lbl">Lệnh Backend API</div></div>
+          <div class="metric-tile"><div class="val">82</div><div class="lbl">Bảng SQLite nội bộ</div></div>
+          <div class="metric-tile"><div class="val">100%</div><div class="lbl">Chạy trong Boss2Client</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="compare">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <h2>Khác biệt cốt lõi so với quản lý Task thông thường</h2>
+            <p>Không làm loãng Kanban chung của công ty nhưng vẫn kiểm soát chi tiết từng dòng đặc tả và hiệu suất ngày.</p>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <span class="badge badge-warn">Cách làm rời rạc truyền thống</span>
+            <ul class="compare-list">
+              <li><svg class="svg-ic" style="color:var(--bad)" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg><span>Task, Use Case, Bug, Testcase nằm ở 4 file/công cụ khác nhau, mất truy vết.</span></li>
+              <li><svg class="svg-ic" style="color:var(--bad)" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg><span>Đổ hàng trăm task kỹ thuật nhỏ lẻ lên Kanban chung làm rối bảng ERP.</span></li>
+              <li><svg class="svg-ic" style="color:var(--bad)" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg><span>Tính dự toán UCP, tính ngược TMĐT, kiểm tra ATTT và soạn 23 hồ sơ đều thủ công.</span></li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="badge badge-ok">Với vn.vhmt.devpm trên VHMT Mywork</span>
+            <ul class="compare-list">
+              <li><svg class="svg-ic" style="color:var(--ok)" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Truy vết xuyên suốt: Yêu cầu → Use Case → Task/Sprint → Testcase → Bug → Release.</span></li>
+              <li><svg class="svg-ic" style="color:var(--ok)" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Task kỹ thuật quản lý độc lập; 17:30 tự gom 1 Task Tổng gửi ERP, duyệt 1 chạm.</span></li>
+              <li><svg class="svg-ic" style="color:var(--ok)" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Tích hợp sẵn UCP, Tính ngược TMĐT, 27 tiêu chí ATTT và AI soạn BC KTKT / 23 Hồ sơ.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="subsystems">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <h2>Khám phá 12 Phân hệ Chuyên sâu</h2>
+            <p>Chọn từng phân hệ để xem màn hình, số lượng API và tính năng nghiệp vụ.</p>
+          </div>
+        </div>
+        <div class="explorer">
+          <div id="expTabs" class="exp-tabs"></div>
+          <div id="expPanel" class="card exp-panel"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="methodologies">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <h2>Linh hoạt cho 4 Phương pháp Quản lý Dự án</h2>
+            <p>Cấu hình ngay khi tạo dự án, không ép đội kỹ thuật vào một khuôn cứng nhắc.</p>
+          </div>
+          <a class="btn" href="../guide/index.html?axis=method">Xem hướng dẫn từng phương pháp</a>
+        </div>
+        <div class="grid-4">
+          <div class="card">
+            <span class="badge badge-pri">Scrum / Agile</span>
+            <h4 style="margin:10px 0 6px;">Startup &amp; Sản phẩm lặp</h4>
+            <p style="margin:0; font-size:12.5px; color:var(--mute);">Backlog, Sprint Capacity, Burndown, Velocity, Release nhanh theo chu kỳ 1–2 tuần.</p>
+          </div>
+          <div class="card">
+            <span class="badge badge-ok">Waterfall / Đầu tư công</span>
+            <h4 style="margin:10px 0 6px;">Dự án Nhà nước &amp; Hợp đồng lớn</h4>
+            <p style="margin:0; font-size:12.5px; color:var(--mute);">Đầy đủ Baseline, UCP/Tính ngược TMĐT, BC KTKT, ATTT Cấp 3 và 23 Hồ sơ nghiệm thu.</p>
+          </div>
+          <div class="card">
+            <span class="badge badge-warn">Hybrid</span>
+            <h4 style="margin:10px 0 6px;">Mốc hợp đồng + Sprint</h4>
+            <p style="margin:0; font-size:12.5px; color:var(--mute);">Chốt mốc thanh toán/bàn giao bên ngoài, thực thi Sprint linh hoạt bên trong.</p>
+          </div>
+          <div class="card">
+            <span class="badge badge-pri">Kanban / Phái sinh</span>
+            <h4 style="margin:10px 0 6px;">Kế thừa &amp; Bảo trì liên tục</h4>
+            <p style="margin:0; font-size:12.5px; color:var(--mute);">Nhân bản (Fork) hoặc Tham chiếu (Reference) từ dự án gốc, vận hành luồng Kanban liên tục.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="roles">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <h2>Giá trị theo từng Vai trò trong Dự án</h2>
+            <p>Phân quyền chặt chẽ 9 vai trò dự án kết hợp cây phòng ban HRM của VHMT Mywork.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div id="roleTabs" class="role-tabs"></div>
+          <div id="roleBody"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="trust">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <h2>Kiến trúc Nội bộ, Bảo mật &amp; Hiệu năng</h2>
+            <p>Thiết kế chạy hoàn toàn trong sandbox chuẩn của VHMT Mywork.</p>
+          </div>
+        </div>
+        <div class="trust-grid">
+          <div class="trust-item">
+            <svg class="svg-ic lg" style="color:var(--pri)" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            <h4>100% Dữ liệu tại Boss</h4>
+            <p>SQLite cục bộ trên Boss Desktop / Docker Server, nhân viên dùng qua relay bảo mật.</p>
+          </div>
+          <div class="trust-item">
+            <svg class="svg-ic lg" style="color:var(--ok)" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            <h4>RBAC Cưỡng chế Backend</h4>
+            <p>Mọi lệnh API kiểm tra quyền trực tiếp tại backend; không lưu mật khẩu máy chủ thô.</p>
+          </div>
+          <div class="trust-item">
+            <svg class="svg-ic lg" style="color:var(--warn)" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+            <h4>Nhẹ &amp; Nhanh (~80 MB RAM)</h4>
+            <p>Đóng gói 563 KB, không phụ thuộc npm ngoài, kiểm thử thực tế trên worker 256 MB.</p>
+          </div>
+          <div class="trust-item">
+            <svg class="svg-ic lg" style="color:var(--pri)" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+            <h4>Sao lưu &amp; Audit đầy đủ</h4>
+            <p>Tự động backup SQLite hằng ngày (giữ 30 bản) và ghi vết mọi thay đổi vào bảng audit.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="install">
+      <div class="container">
+        <div class="card" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:20px;">
+          <div style="max-width:680px;">
+            <span class="badge badge-ok">Sẵn sàng trên Kho ứng dụng VHMT</span>
+            <h2 style="margin:8px 0 6px;">Cài đặt trong 3 bước trên VHMT Mywork ≥ 1.39.0</h2>
+            <p style="margin:0; color:var(--mute);">
+              1. Mở <strong>Kho ứng dụng</strong> trên Boss Desktop hoặc Docker Server → Nhóm <em>Năng suất &amp; Công việc</em>.<br>
+              2. Chọn <strong>Quản lý dự án phần mềm (<code>vn.vhmt.devpm</code>)</strong> → Bấm <strong>Cài đặt</strong> (hỗ trợ Windows, Linux, macOS).<br>
+              3. Mở từ thanh bên hoặc thanh tiêu đề (chữ <strong>Dự án</strong>); bật Trợ lý AI nếu muốn dùng tính năng AI soạn thảo.
+            </p>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a class="btn btn-pri" href="../guide/index.html">Mở Hướng dẫn Tương tác</a>
+            <a class="btn" href="../index.html">Xem Toàn bộ Tài liệu</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div><strong>VHMT Technology</strong> · Plugin <code>vn.vhmt.devpm</code> v1.0.0 · Quản lý dự án phát triển phần mềm</div>
+      <div class="footer-links">
+        <a href="../index.html">Cổng hướng dẫn</a>
+        <a href="../guide/index.html">Hướng dẫn HTML động</a>
+        <a href="../docs/01-huong-dan-theo-phuong-phap.md">Theo phương pháp</a>
+        <a href="../docs/03-luong-toi-gian.md">Luồng tối giản</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

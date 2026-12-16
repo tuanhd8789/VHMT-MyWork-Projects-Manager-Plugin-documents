@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hướng dẫn Tương tác HTML Động — vn.vhmt.devpm</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="guide-topbar">
+    <div class="guide-brand">
+      <span class="dot">
+        <svg class="svg-ic" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><path d="M14 17h7M17.5 14v7"></path></svg>
+      </span>
+      <span>Hướng dẫn Tương tác · Quản lý dự án phần mềm (vn.vhmt.devpm)</span>
+    </div>
+    <div class="guide-controls">
+      <button id="autoPlayBtn" class="btn">Tự chạy</button>
+      <button id="themeToggle" class="btn btn-icon" title="Đổi Sáng/Tối" aria-label="Đổi giao diện">
+        <svg class="svg-ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+      </button>
+      <a class="btn" href="../landing/index.html">Landing Page</a>
+      <a class="btn btn-pri" href="../index.html">Tài liệu</a>
+    </div>
+  </header>
+
+  <div class="guide-layout">
+    <aside class="scenario-sidebar">
+      <div class="axis-tabs">
+        <button class="axis-btn active" data-axis="method">Phương pháp</button>
+        <button class="axis-btn" data-axis="role">Vai trò</button>
+        <button class="axis-btn" data-axis="fast">Luồng nhanh</button>
+      </div>
+      <div id="scenarioList" class="scenario-list"></div>
+      <div id="stepChecklist" class="step-checklist"></div>
+    </aside>
+
+    <main class="sim-stage">
+      <div class="app-frame">
+        <div class="pm-topnav">
+          <div class="pm-proj-pill">
+            <svg class="svg-ic" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+            <span>HSCV · Hồ sơ công việc</span>
+          </div>
+          <div id="pmGroups" class="pm-groups"></div>
+        </div>
+        <div id="pmSubnav" class="pm-subnav"></div>
+        <div id="pmContent" class="pm-content"></div>
+      </div>
+    </main>
+  </div>
+
+  <div id="tourSpotlight" class="tour-spotlight"></div>
+  <div id="tourTooltip" class="tour-tooltip" role="dialog" aria-live="polite">
+    <div class="tour-tip-top">
+      <span id="tipStepBadge" class="badge badge-pri">Bước 1 / 4</span>
+      <span id="tipTimeBadge" class="badge badge-ok">15 giây</span>
+    </div>
+    <h4 id="tipTitle">Tiêu đề bước</h4>
+    <p id="tipText">Mô tả thao tác</p>
+    <div id="tipProtip" class="tour-protip">Mẹo thao tác</div>
+    <div class="tour-foot">
+      <div id="tipDots" class="tour-dots"></div>
+      <div style="display:flex; gap:6px;">
+        <button id="tipPrev" class="btn btn-sm">Trước</button>
+        <button id="tipNext" class="btn btn-pri btn-sm">Tiếp theo</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="scenarios.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
