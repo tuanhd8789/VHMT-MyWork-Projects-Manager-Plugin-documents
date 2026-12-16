@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Luồng Tối giản (Fast-Track) — vn.vhmt.devpm</title>
+  <link rel="stylesheet" href="doc.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="../index.html" class="brand">
+        <span class="brand-icon"><svg class="svg-ic" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><path d="M14 17h7M17.5 14v7"></path></svg></span>
+        <span>Sổ tay Hướng dẫn · Luồng Tối giản</span>
+      </a>
+      <div class="nav-actions">
+        <button id="themeToggle" class="btn btn-icon" title="Đổi Sáng/Tối" aria-label="Đổi giao diện"><svg class="svg-ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg></button>
+        <a class="btn" href="../index.html">Cổng tài liệu</a>
+        <a class="btn btn-pri" href="../guide/index.html?axis=fast">Mô phỏng HTML</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="doc-layout">
+    <aside class="doc-toc">
+      <h3>7 Luồng Nhanh</h3>
+      <a href="#f1">1. Dev: 2 phút/ngày</a>
+      <a href="#f2">2. Tester: 30s Bug &amp; Retest</a>
+      <a href="#f3">3. Trưởng phòng: 15s Duyệt ngày</a>
+      <a href="#f4">4. BA: 5 phút AI TOR &rarr; UC</a>
+      <a href="#f5">5. Kế toán: 3 phút Tính ngược TMĐT</a>
+      <a href="#f6">6. PM: 3 phút Chốt tuần EVM</a>
+      <a href="#f7">7. DevOps: 2 phút Phát hành</a>
+      <hr style="border:none;border-top:1px solid var(--line);margin:10px 0;">
+      <a href="phuong-phap.html">Xem Theo Phương pháp</a>
+      <a href="vai-tro.html">Xem Theo Vai trò</a>
+    </aside>
+
+    <main class="doc-main">
+      <div class="doc-hero">
+        <span class="badge badge-ok">30 giây – 5 phút</span>
+        <h1>Luồng Tối giản để Làm việc Nhanh nhất</h1>
+        <p>Các quy trình rút gọn chỉ 2–4 bước cho những thao tác lặp lại hằng ngày, không thao tác thừa.</p>
+      </div>
+
+      <section id="f1" class="doc-section">
+        <div class="sec-top">
+          <h2>1. Dev — Quy trình 2 phút/ngày (Không cần gõ báo cáo cuối ngày)</h2>
+          <a class="btn btn-pri" href="../guide/index.html?axis=fast&scenario=fast-dev">Thử trên Mô phỏng</a>
+        </div>
+        <ol class="step-list">
+          <li>Mở <strong>Việc của tôi</strong> &rarr; kéo thẻ sang <em>Đang làm</em> (1 giây — tự ghi <code>actual_start</code>).</li>
+          <li>Tick các mục checklist &rarr; bấm <strong>Log giờ</strong> nhập số giờ thực tế (15 giây).</li>
+          <li>Kéo thẻ sang <em>Xong</em> hoặc chuyển Bug sang <em>Đã sửa</em> (5 giây).</li>
+          <li><strong>17:30 Tự động:</strong> Plugin gom việc đã làm thành Task Tổng gửi Kanban Làm việc.</li>
+        </ol>
+      </section>
+
+      <section id="f2" class="doc-section">
+        <div class="sec-top">
+          <h2>2. Tester — Log Bug &amp; Retest trong 30 giây</h2>
+          <a class="btn btn-pri" href="../guide/index.html?axis=fast&scenario=fast-tester">Thử trên Mô phỏng</a>
+        </div>
+        <ol class="step-list">
+          <li>Mở <strong>Đợt test</strong> &rarr; bấm <em>Fail + Bug</em> ở dòng testcase lỗi (tự điền bước lỗi, Expected, Build, Use Case).</li>
+          <li>Khi Dev sửa xong: lọc Bug <em>Đã sửa</em> &rarr; bấm <strong>Retest Đạt</strong> (tự đóng) hoặc <strong>Chưa đạt</strong> (tự mở lại).</li>
+        </ol>
+      </section>
+
+      <section id="f3" class="doc-section">
+        <div class="sec-top">
+          <h2>3. Trưởng phòng / Giám đốc — Duyệt Báo cáo Ngày trong 15 giây</h2>
+          <a class="btn btn-pri" href="../guide/index.html?axis=fast&scenario=fast-approver">Thử trên Mô phỏng</a>
+        </div>
+        <ol class="step-list">
+          <li>Mở tab <strong>Duyệt báo cáo ngày</strong> (xem badge số nhân sự chờ duyệt).</li>
+          <li>Bấm <strong>Duyệt cả ngày</strong> (1 click) &rarr; toàn bộ Task Tổng của nhân sự đó trên Kanban Làm việc lập tức chuyển sang <em>Xong</em>.</li>
+        </ol>
+      </section>
+
+      <section id="f4" class="doc-section">
+        <div class="sec-top">
+          <h2>4. BA — Từ văn bản TOR đến Bộ Testcase trong 5 phút (Nhờ AI)</h2>
+          <a class="btn btn-pri" href="../guide/index.html?axis=fast&scenario=fast-ba">Thử trên Mô phỏng</a>
+        </div>
+        <ol class="step-list">
+          <li>Mở <strong>Yêu cầu</strong> &rarr; bấm <em>AI tách yêu cầu</em> &rarr; dán đoạn TOR &rarr; bấm <em>Nhập đã chọn</em>.</li>
+          <li>Mở <strong>Ma trận truy vết</strong> &rarr; chọn yêu cầu chưa phủ &rarr; bấm <em>Chuyển thành UC</em>.</li>
+          <li>Mở Drawer Use Case &rarr; bấm <strong>AI sinh testcase</strong> để tạo sẵn kịch bản kiểm thử cho Tester.</li>
+        </ol>
+      </section>
+
+      <section id="f5" class="doc-section">
+        <div class="sec-top">
+          <h2>5. Kế toán / PM — Tính ngược TMĐT ra Dự toán &amp; BC KTKT trong 3 phút</h2>
+          <a class="btn btn-pri" href="../guide/index.html?axis=fast&scenario=fast-finance">Thử trên Mô phỏng</a>
+        </div>
+        <ol class="step-list">
+          <li>Mở <strong>Tính ngược TMĐT</strong> &rarr; nhập Tổng mức đầu tư &rarr; bấm <em>Tính ngược</em> &rarr; bấm <em>Áp vào dự toán</em> &rarr; <em>Xuất Excel</em>.</li>
+          <li>Mở <strong>BC KTKT</strong> &rarr; bấm <em>Tạo bản thảo</em> (gắn dự toán vừa tạo) &rarr; bấm <em>AI soạn tất cả</em> &rarr; <em>Xuất Word</em>.</li>
+        </ol>
+      </section>
+
+      <section id="f6" class="doc-section">
+        <div class="sec-top">
+          <h2>6. PM — Kiểm soát Sức khoẻ Dự án đầu tuần trong 3 phút</h2>
+          <a class="btn" href="../guide/index.html?axis=role&scenario=role-pm">Xem trên Mô phỏng</a>
+        </div>
+        <ol class="step-list">
+          <li>Mở <strong>Tổng quan</strong> &rarr; kiểm tra SPI/CPI, Công việc quá hạn và Cảnh báo đỏ/cam.</li>
+          <li>Mở <strong>Nguồn lực</strong> &rarr; điều chuyển task nếu có nhân sự vượt 100% công suất tuần.</li>
+          <li>Mở <strong>Sprint</strong> &rarr; đóng Sprint cũ (tự chuyển task tồn) và bắt đầu Sprint mới.</li>
+        </ol>
+      </section>
+
+      <section id="f7" class="doc-section">
+        <div class="sec-top">
+          <h2>7. DevOps — Đóng băng, Phát hành &amp; Triển khai trong 2 phút</h2>
+          <a class="btn" href="../guide/index.html?axis=role&scenario=role-devops">Xem trên Mô phỏng</a>
+        </div>
+        <ol class="step-list">
+          <li>Mở <strong>Phát hành</strong> &rarr; bấm <em>Đóng băng</em> &rarr; bấm <em>Phát hành</em> (tự cập nhật mốc liên kết).</li>
+          <li>Mở <strong>Triển khai</strong> &rarr; chọn môi trường PROD &rarr; tick checklist &rarr; bấm <em>Hoàn thành</em>.</li>
+        </ol>
+      </section>
+    </main>
+  </div>
+  <script>
+    (function(){
+      var t = localStorage.getItem('devpm_docs_theme') || 'light';
+      document.documentElement.setAttribute('data-theme', t);
+      document.getElementById('themeToggle').addEventListener('click', function(){
+        var n = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', n);
+        localStorage.setItem('devpm_docs_theme', n);
+      });
+    })();
+  </script>
+</body>
+</html>

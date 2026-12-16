@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hướng dẫn theo Phương pháp Quản lý — vn.vhmt.devpm</title>
+  <link rel="stylesheet" href="doc.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="../index.html" class="brand">
+        <span class="brand-icon"><svg class="svg-ic" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><path d="M14 17h7M17.5 14v7"></path></svg></span>
+        <span>Sổ tay Hướng dẫn · Theo Phương pháp</span>
+      </a>
+      <div class="nav-actions">
+        <button id="themeToggle" class="btn btn-icon" title="Đổi Sáng/Tối" aria-label="Đổi giao diện"><svg class="svg-ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg></button>
+        <a class="btn" href="../index.html">Cổng tài liệu</a>
+        <a class="btn btn-pri" href="../guide/index.html?axis=method">Mô phỏng HTML</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="doc-layout">
+    <aside class="doc-toc">
+      <h3>Mục lục</h3>
+      <a href="#scrum">1. Scrum / Agile</a>
+      <a href="#waterfall">2. Waterfall / Đầu tư công</a>
+      <a href="#hybrid">3. Hybrid (Mốc + Sprint)</a>
+      <a href="#kanban">4. Kanban / Phái sinh</a>
+      <hr style="border:none;border-top:1px solid var(--line);margin:10px 0;">
+      <a href="vai-tro.html">Xem Theo Vai trò</a>
+      <a href="luong-toi-gian.html">Xem Luồng tối giản</a>
+    </aside>
+
+    <main class="doc-main">
+      <div class="doc-hero">
+        <span class="badge badge-pri">4 Phương pháp quản lý</span>
+        <h1>Hướng dẫn Sử dụng theo Phương pháp Quản lý</h1>
+        <p>Chọn phương pháp phù hợp ngay khi tạo dự án để vận hành đúng quy trình mà không làm dư thừa thao tác.</p>
+      </div>
+
+      <section id="scrum" class="doc-section">
+        <div class="sec-top">
+          <h2>1. Scrum / Agile (Startup &amp; Sản phẩm lặp)</h2>
+          <a class="btn btn-pri" href="../guide/index.html?axis=method&scenario=method-scrum">Thử trên Mô phỏng</a>
+        </div>
+        <p class="meta">Phù hợp: Dự án startup, sản phẩm nội bộ, chu kỳ phát hành 1–2 tuần.</p>
+        <ol class="step-list">
+          <li><strong>Khởi tạo &amp; Backlog:</strong> Tạo dự án chọn phương pháp Scrum, tách Yêu cầu thành Use Case rồi bấm <em>Tách thành công việc</em> để đẩy vào Backlog.</li>
+          <li><strong>Lập kế hoạch Sprint:</strong> Tạo Sprint mới (mục tiêu, ngày, Capacity), kéo việc từ Backlog vào Sprint, kiểm tra tải nguồn lực và bấm <em>Bắt đầu Sprint</em>.</li>
+          <li><strong>Thực thi hằng ngày:</strong> Dev kéo thẻ sang <em>Đang làm</em> (tự ghi <code>actual_start</code>), tick checklist, log giờ thực tế và chuyển <em>Xem xét / Xong</em>.</li>
+          <li><strong>Kiểm thử trong Sprint:</strong> Tester chạy Đợt test gắn bản build; Fail tạo trực tiếp Bug, Dev sửa xong Tester bấm Retest để đóng Bug.</li>
+          <li><strong>Đóng Sprint &amp; Phát hành:</strong> Xem biểu đồ Burndown &amp; Velocity, bấm <em>Đóng Sprint</em> (task chưa xong tự chuyển về Backlog/Sprint sau); DevOps Freeze &rarr; Publish.</li>
+          <li><strong>17:30 Tự động báo cáo ERP:</strong> Plugin gom toàn bộ hoạt động trong ngày thành Task Tổng gửi sang Kanban Làm việc để Trưởng phòng duyệt 1 chạm.</li>
+        </ol>
+      </section>
+
+      <section id="waterfall" class="doc-section">
+        <div class="sec-top">
+          <h2>2. Waterfall / Đầu tư công &amp; Dự án Nhà nước</h2>
+          <a class="btn btn-pri" href="../guide/index.html?axis=method&scenario=method-waterfall">Thử trên Mô phỏng</a>
+        </div>
+        <p class="meta">Phù hợp: Dự án hợp đồng/ngân sách nhà nước cần đủ dự toán UCP, Tính ngược TMĐT, BC KTKT, ATTT cấp độ 3 và 23 hồ sơ nghiệm thu.</p>
+        <ol class="step-list">
+          <li><strong>Tổ chức &amp; Bên liên quan:</strong> Khai báo Chủ đầu tư, Nhà thầu, Tư vấn, Tổ nghiệm thu, Mốc hợp đồng và Tổng mức đầu tư (TMĐT).</li>
+          <li><strong>Phân tích &amp; Chốt Baseline:</strong> Dùng <em>AI tách yêu cầu</em> từ TOR, nạp 13 nhóm Phi chức năng (NFR), gửi xác nhận theo bên, đặc tả Use Case 9 tab và chốt Baseline.</li>
+          <li><strong>Dự toán &amp; BC KTKT:</strong> Chạy <em>Tính ngược từ TMĐT</em> (hoặc tính xuôi UCP), áp thành dự toán, xuất Excel đa sheet; sau đó dùng AI soạn Báo cáo KTKT và xuất <code>.docx</code>.</li>
+          <li><strong>Thi công, Kiểm thử &amp; ATTT:</strong> Theo dõi tiến độ Gantt/Timeline, chạy kiểm thử UAT/OAT và đánh giá <strong>27 tiêu chí ATTT TCVN 11930</strong> (chuyển mục chưa đạt thành việc khắc phục).</li>
+          <li><strong>Nghiệm thu &amp; 23 Hồ sơ:</strong> Sinh tự động bộ 23 hồ sơ nghiệm thu từ dữ liệu thật, duyệt từng khối và đóng gói tải về <code>.zip</code>; ghi nhận đào tạo, bàn giao và thanh toán.</li>
+        </ol>
+      </section>
+
+      <section id="hybrid" class="doc-section">
+        <div class="sec-top">
+          <h2>3. Hybrid (Mốc Hợp đồng + Thực thi Sprint)</h2>
+          <a class="btn btn-pri" href="../guide/index.html?axis=method&scenario=method-hybrid">Thử trên Mô phỏng</a>
+        </div>
+        <p class="meta">Phù hợp: Dự án gia công/tích hợp có mốc giao hàng cố định theo hợp đồng nhưng đội kỹ thuật chạy Sprint ngắn.</p>
+        <ol class="step-list">
+          <li><strong>Quản lý Mốc &amp; Baseline:</strong> PM tạo các mốc bàn giao/thanh toán trên Tổng quan và theo dõi chỉ số SPI/CPI.</li>
+          <li><strong>Kiểm soát Yêu cầu thay đổi (CR):</strong> BA quản lý phiên bản Use Case (v1.0, v1.1), đánh giá tác động qua Đồ thị chức năng và Ma trận truy vết.</li>
+          <li><strong>Thực thi Sprint gắn Mốc:</strong> Dev và Tester chạy Sprint 2 tuần như Scrum; mỗi công việc đều liên kết về Mốc bàn giao tương ứng.</li>
+        </ol>
+      </section>
+
+      <section id="kanban" class="doc-section">
+        <div class="sec-top">
+          <h2>4. Kanban / Dự án Phái sinh &amp; Bảo trì</h2>
+          <a class="btn btn-pri" href="../guide/index.html?axis=method&scenario=method-kanban">Thử trên Mô phỏng</a>
+        </div>
+        <p class="meta">Phù hợp: Nâng cấp, bảo trì hoặc triển khai cho khách hàng mới dựa trên sản phẩm lõi đã có.</p>
+        <ol class="step-list">
+          <li><strong>Tạo dự án Phái sinh:</strong> Từ dự án gốc, bấm <em>Tạo dự án con</em> và chọn <strong>Tham chiếu</strong> (kế thừa động) hoặc <strong>Fork</strong> (sao chép toàn bộ phân hệ, Use Case, CSDL, CRUD).</li>
+          <li><strong>Vận hành Kanban liên tục:</strong> Không cần tạo Sprint; công việc và Bug chạy thẳng qua các cột trạng thái (có thể tuỳ biến cột theo dự án).</li>
+          <li><strong>Kiểm soát Hạ tầng &amp; Sự cố:</strong> Theo dõi chứng chỉ SSL sắp hết hạn, log sự cố sản xuất và phát hành bản vá nhanh.</li>
+        </ol>
+      </section>
+    </main>
+  </div>
+  <script>
+    (function(){
+      var t = localStorage.getItem('devpm_docs_theme') || 'light';
+      document.documentElement.setAttribute('data-theme', t);
+      document.getElementById('themeToggle').addEventListener('click', function(){
+        var n = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', n);
+        localStorage.setItem('devpm_docs_theme', n);
+      });
+    })();
+  </script>
+</body>
+</html>

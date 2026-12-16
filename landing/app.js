@@ -252,7 +252,7 @@ function initExplorer() {
       </ul>
       <div style="margin-top:16px; display:flex; gap:8px; flex-wrap:wrap;">
         <a class="btn btn-pri" href="../guide/index.html">Xem hướng dẫn tương tác</a>
-        <a class="btn" href="../docs/01-huong-dan-theo-phuong-phap.md">Sổ tay phương pháp</a>
+        <a class="btn" href="../docs/phuong-phap.html">Sổ tay phương pháp</a>
       </div>
     `;
     tabsEl.querySelectorAll('.exp-tab').forEach((b) => {

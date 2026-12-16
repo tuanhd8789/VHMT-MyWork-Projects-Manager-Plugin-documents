@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hướng dẫn theo Vai trò — vn.vhmt.devpm</title>
+  <link rel="stylesheet" href="doc.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="../index.html" class="brand">
+        <span class="brand-icon"><svg class="svg-ic" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><path d="M14 17h7M17.5 14v7"></path></svg></span>
+        <span>Sổ tay Hướng dẫn · Theo Vai trò</span>
+      </a>
+      <div class="nav-actions">
+        <button id="themeToggle" class="btn btn-icon" title="Đổi Sáng/Tối" aria-label="Đổi giao diện"><svg class="svg-ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg></button>
+        <a class="btn" href="../index.html">Cổng tài liệu</a>
+        <a class="btn btn-pri" href="../guide/index.html?axis=role">Mô phỏng HTML</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="doc-layout">
+    <aside class="doc-toc">
+      <h3>Vai trò</h3>
+      <a href="#approver">Trưởng phòng / Giám đốc</a>
+      <a href="#pm">Quản trị dự án (PM)</a>
+      <a href="#ba">Phân tích nghiệp vụ (BA)</a>
+      <a href="#dev">Lập trình viên (Dev)</a>
+      <a href="#tester">Kiểm thử viên (Tester)</a>
+      <a href="#devops">DevOps &amp; ATTT</a>
+      <a href="#accountant">Kế toán / Tài chính</a>
+      <hr style="border:none;border-top:1px solid var(--line);margin:10px 0;">
+      <a href="phuong-phap.html">Xem Theo Phương pháp</a>
+      <a href="luong-toi-gian.html">Xem Luồng tối giản</a>
+    </aside>
+
+    <main class="doc-main">
+      <div class="doc-hero">
+        <span class="badge badge-warn">Sổ tay theo Vai trò</span>
+        <h1>Hướng dẫn Sử dụng theo từng Vai trò</h1>
+        <p>Mỗi vai trò chỉ thấy đúng thao tác cần thiết cho công việc hằng ngày và hằng tuần của mình.</p>
+      </div>
+
+      <section id="approver" class="doc-section">
+        <div class="sec-top">
+          <h2>1. Boss / Giám đốc / Trưởng phòng</h2>
+          <a class="btn btn-pri" href="../guide/index.html?axis=role&scenario=role-approver">Thử trên Mô phỏng</a>
+        </div>
+        <p class="meta">Phạm vi: Giám sát danh mục dự án, tạo dự án mới và duyệt báo cáo ngày của nhân sự.</p>
+        <ol class="step-list">
+          <li><strong>Xem Danh mục Dự án:</strong> Lọc nhanh các dự án có sức khoẻ Vàng/Đỏ, kiểm tra SPI/CPI và số Bug mở.</li>
+          <li><strong>Duyệt Báo cáo Ngày (1 Click):</strong> Mở tab <em>Duyệt báo cáo ngày</em>, xem tóm tắt việc đã làm của từng nhân sự rồi bấm <strong>Duyệt cả ngày</strong> để chuyển toàn bộ Task Tổng trên Kanban Làm việc sang <em>Xong</em>.</li>
+          <li><strong>Trả lại kèm lý do:</strong> Nếu thiếu minh chứng, bấm <em>Trả lại</em> và nhập lý do — hệ thống tự gửi tin nhắn chat nội bộ cho nhân sự.</li>
+        </ol>
+      </section>
+
+      <section id="pm" class="doc-section">
+        <div class="sec-top">
+          <h2>2. Quản trị dự án (PM)</h2>
+          <a class="btn btn-pri" href="../guide/index.html?axis=role&scenario=role-pm">Thử trên Mô phỏng</a>
+        </div>
+        <p class="meta">Phạm vi: Toàn quyền điều phối dự án được phân công.</p>
+        <ol class="step-list">
+          <li><strong>Khởi tạo:</strong> Tạo dự án, gán vai trò thành viên từ danh bạ HRM, thiết lập Mốc và quy tắc gom Task Tổng ERP (mặc định 17:30).</li>
+          <li><strong>Hằng ngày:</strong> Theo dõi Tổng quan (SPI/CPI, việc quá hạn, cảnh báo mở) và điều phối bảng Kanban.</li>
+          <li><strong>Hằng tuần:</strong> Lập/đóng Sprint, cân đối tải nguồn lực, duyệt báo cáo tuần và chụp snapshot tiến độ.</li>
+        </ol>
+      </section>
+
+      <section id="ba" class="doc-section">
+        <div class="sec-top">
+          <h2>3. Phân tích nghiệp vụ (BA)</h2>
+          <a class="btn btn-pri" href="../guide/index.html?axis=role&scenario=role-ba">Thử trên Mô phỏng</a>
+        </div>
+        <p class="meta">Phạm vi: Lớp sản phẩm (Phân hệ, Yêu cầu, Use Case, CSDL) và Hồ sơ nghiệm thu.</p>
+        <ol class="step-list">
+          <li><strong>Tách Yêu cầu &amp; Truy vết:</strong> Nhập hoặc dùng <em>AI tách yêu cầu</em> từ TOR, chuyển thành Use Case và bảo đảm 100% yêu cầu Must được phủ.</li>
+          <li><strong>Đặc tả Use Case 9 Tab:</strong> Điền luồng chính/phụ, tác nhân, giao diện đa nền tảng, ánh xạ CSDL (CRUD) và quan hệ đồ thị.</li>
+          <li><strong>Soạn BC KTKT &amp; 23 Hồ sơ:</strong> Dùng AI soạn các khối thuyết minh từ dữ liệu thật, duyệt từng khối và xuất Word (<code>.docx</code>) / ZIP.</li>
+        </ol>
+      </section>
+
+      <section id="dev" class="doc-section">
+        <div class="sec-top">
+          <h2>4. Lập trình viên (Dev)</h2>
+          <a class="btn btn-pri" href="../guide/index.html?axis=role&scenario=role-dev">Thử trên Mô phỏng</a>
+        </div>
+        <p class="meta">Phạm vi: Thực thi công việc, log giờ và sửa Bug.</p>
+        <ol class="step-list">
+          <li><strong>Thực thi trên Việc của tôi:</strong> Chuyển task sang <em>Đang làm</em> (tự ghi ngày bắt đầu thực tế), hoàn thành checklist và log giờ công.</li>
+          <li><strong>Xử lý Bug:</strong> Bấm <em>Tạo Fix Task</em> nếu cần đưa vào Sprint; khi sửa xong chuyển Bug sang <em>Đã sửa</em> kèm mã commit và bản build.</li>
+          <li><strong>Không cần gõ báo cáo cuối ngày:</strong> 17:30 plugin tự động gom các task xong &amp; bug đã sửa thành Task Tổng gửi sang ERP.</li>
+        </ol>
+      </section>
+
+      <section id="tester" class="doc-section">
+        <div class="sec-top">
+          <h2>5. Kiểm thử viên (Tester)</h2>
+          <a class="btn btn-pri" href="../guide/index.html?axis=role&scenario=role-tester">Thử trên Mô phỏng</a>
+        </div>
+        <p class="meta">Phạm vi: Testcase, Đợt kiểm thử (Test Run) và Vòng đời Bug.</p>
+        <ol class="step-list">
+          <li><strong>Soạn &amp; Chạy Test:</strong> Tạo Testcase (hoặc dùng <em>AI sinh testcase</em> từ UC), gom thành Đợt test gắn bản build &amp; môi trường.</li>
+          <li><strong>Fail &rarr; Tạo Bug tức thì:</strong> Khi chấm Fail, chọn <em>Tạo Bug ngay</em> để kế thừa sẵn bước lỗi, kết quả mong đợi và thực tế.</li>
+          <li><strong>Retest:</strong> Kiểm tra lại các Bug ở trạng thái <em>Đã sửa</em>: Đạt tự đóng Bug, Chưa đạt tự mở lại và tăng bộ đếm Reopen.</li>
+        </ol>
+      </section>
+
+      <section id="devops" class="doc-section">
+        <div class="sec-top">
+          <h2>6. Vận hành (DevOps) &amp; Chuyên viên ATTT</h2>
+          <a class="btn btn-pri" href="../guide/index.html?axis=role&scenario=role-devops">Thử trên Mô phỏng</a>
+        </div>
+        <p class="meta">Phạm vi: Môi trường, Máy chủ, SSL, Phát hành, Triển khai và Đánh giá ATTT TCVN 11930.</p>
+        <ol class="step-list">
+          <li><strong>Hạ tầng &amp; Chứng chỉ:</strong> Quản lý máy chủ DEV/TEST/STAGING/PROD (chỉ lưu tham chiếu vault, không lưu mật khẩu) và theo dõi cảnh báo SSL sắp hết hạn.</li>
+          <li><strong>Phát hành &amp; Triển khai:</strong> Đóng băng (Freeze) &rarr; Phát hành (Publish) &rarr; chạy checklist Triển khai &rarr; ghi nhận sự cố nếu có.</li>
+          <li><strong>Đánh giá ATTT:</strong> Chấm 27 tiêu chí cấp độ 3, đính kèm minh chứng và bấm <em>Tạo việc</em> để chuyển các mục chưa đạt thành công việc khắc phục.</li>
+        </ol>
+      </section>
+
+      <section id="accountant" class="doc-section">
+        <div class="sec-top">
+          <h2>7. Kế toán / Tài chính</h2>
+          <a class="btn btn-pri" href="../guide/index.html?axis=role&scenario=role-accountant">Thử trên Mô phỏng</a>
+        </div>
+        <p class="meta">Phạm vi: Dự toán UCP, Tính ngược TMĐT, Hợp đồng &amp; Thanh toán.</p>
+        <ol class="step-list">
+          <li><strong>Tính ngược TMĐT hoặc Dự toán UCP:</strong> Nhập TMĐT mục tiêu để tính ngược ra chi phí phần mềm G và phân bổ theo phân hệ, hoặc lập cây khoản mục dự toán trực tiếp.</li>
+          <li><strong>Xuất Excel đa sheet:</strong> Xuất file <code>.xlsx</code> gồm bảng tổng hợp, các sheet diễn giải UCP và đọc số thành chữ tiếng Việt.</li>
+          <li><strong>Hợp đồng &amp; Thanh toán:</strong> Theo dõi mốc hợp đồng, các đợt tạm ứng/thanh toán luỹ kế và phối hợp xuất bộ 23 hồ sơ nghiệm thu.</li>
+        </ol>
+      </section>
+    </main>
+  </div>
+  <script>
+    (function(){
+      var t = localStorage.getItem('devpm_docs_theme') || 'light';
+      document.documentElement.setAttribute('data-theme', t);
+      document.getElementById('themeToggle').addEventListener('click', function(){
+        var n = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', n);
+        localStorage.setItem('devpm_docs_theme', n);
+      });
+    })();
+  </script>
+</body>
+</html>
